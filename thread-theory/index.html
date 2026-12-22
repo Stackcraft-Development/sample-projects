@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THREAD/THEORY® · Made in Soweto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/lenis.css">
+<style>
+:root{--paper:#efede8;--paper-2:#e4e1da;--ink:#0e0e0e;--grey:#86837c;--red:#ff3d1f;--line:rgba(14,14,14,.16);--ease:cubic-bezier(.8,0,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--red);color:#fff}
+.cond{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.br::before{content:"[ "}.br::after{content:" ]"}
+.up{text-transform:uppercase;letter-spacing:.06em}
+@media (hover:hover){body,a,button,label{cursor:none}}
+.dot{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:200;transform:translate(-50%,-50%);mix-blend-mode:difference;background:#fff}
+.dot.big{width:64px;height:64px}
+@media (hover:none){.dot{display:none}}
+
+/* enter screen */
+.enter{position:fixed;inset:0;z-index:150;background:#0b0b0b;color:#d9d6cf;display:grid;grid-template-rows:auto 1fr auto;padding:1.4rem 2vw;overflow:hidden}
+.enter .bgimg{position:absolute;inset:0;opacity:.28;filter:grayscale(1) contrast(1.2)}
+.enter > *{position:relative}
+.enter .top{display:flex;justify-content:space-between}
+.enter .mid{display:grid;place-items:center;text-align:center}
+.enter .mid p{max-width:30rem;margin:0 auto 2rem;opacity:.7}
+.enter button.go{border:1px solid rgba(255,255,255,.4);background:none;color:#fff;padding:.9rem 1.6rem;letter-spacing:.16em}
+.enter button.go:hover{background:#fff;color:#000}
+.enter .bot{display:flex;justify-content:space-between;opacity:.6}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1rem 2vw;mix-blend-mode:difference;color:#fff}
+header nav{display:flex;gap:1.6rem}
+header .logo{font-family:Archivo;font-variation-settings:"wdth" 62;font-weight:900;font-size:1.25rem;letter-spacing:-.01em}
+header .right{justify-self:end;display:flex;gap:1.6rem}
+header button{background:none;border:0;color:inherit}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden;padding:4.5rem 2vw 1.4rem}
+.hw{position:absolute;font-size:clamp(5rem,19vw,22rem);line-height:.78;z-index:1}
+.hw.a{top:9vh;left:2vw}.hw.b{bottom:7vh;right:2vw;z-index:3;mix-blend-mode:difference;color:#fff}
+.hw sup{font-size:.25em;vertical-align:top;font-variation-settings:"wdth" 100;margin-left:.05em}
+.model{position:absolute;left:50%;top:52%;width:min(30vw,420px);aspect-ratio:3/4;z-index:2;overflow:hidden}
+.model img{transform:scale(1.15)}
+.hcap{position:absolute;z-index:4;max-width:17rem}
+.hcap.l{left:2vw;top:calc(9vh + 19vw * .82)}
+.hcap.r{right:2vw;top:30vh;text-align:right}
+.hcap.bl{left:2vw;bottom:1.4rem}
+.hcap.mid{left:50%;bottom:1.4rem;transform:translateX(-50%)}
+.hcap b{display:block;margin-bottom:.4rem}
+
+/* countdown */
+.drop{display:grid;grid-template-columns:1fr 1.5fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.drop > div{padding:3rem 2vw}
+.drop > div:first-child{border-right:1px solid var(--ink)}
+.clock{display:flex;gap:1.5vw;align-items:flex-end}
+.unit{text-align:center}
+.unit .n{display:block;font-size:clamp(4rem,10vw,10rem);line-height:.8;font-variant-numeric:tabular-nums;overflow:hidden;height:.8em}
+.unit .n span{display:block}
+.clock .sep{font-size:clamp(3rem,7vw,7rem);line-height:.8;color:var(--red)}
+.notify{display:flex;margin-top:1.6rem;border:1px solid var(--ink);max-width:30rem}
+.notify input{flex:1;border:0;background:none;padding:.9rem 1rem;outline:none;min-width:0}
+.notify button{border:0;background:var(--ink);color:var(--paper);padding:0 1.2rem;letter-spacing:.1em}
+
+/* curved marquee (adapted from React Bits CurvedLoop) */
+.curve{padding:2rem 0;overflow:hidden}
+.curve svg{width:100%;height:auto;display:block;overflow:visible}
+.curve text{font-family:Archivo;font-variation-settings:"wdth" 62;font-weight:900;font-size:64px;text-transform:uppercase;fill:var(--ink)}
+
+/* shop */
+.sec{padding:6rem 2vw}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(3.5rem,10vw,10rem);line-height:.8}
+.ftabs{display:flex;gap:1.4rem;flex-wrap:wrap}
+.ftabs button{background:none;border:0;opacity:.45;transition:opacity .3s}
+.ftabs button.on{opacity:1}
+.ftabs button.on::before{content:"● "}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem 1.2rem}
+.item .shot{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper-2)}
+.item .shot img{position:absolute;inset:0;transition:opacity .5s,transform 1s var(--ease)}
+.item .shot img.b{opacity:0}
+.item:hover .shot img.b{opacity:1}
+.item:hover .shot img{transform:scale(1.05)}
+.item .tag{position:absolute;top:.6rem;left:.6rem;z-index:2;background:var(--red);color:#fff;padding:.15rem .4rem}
+.qadd{position:absolute;left:.6rem;right:.6rem;bottom:.6rem;z-index:2;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:.4rem .5rem;transform:translateY(130%);transition:transform .45s var(--ease)}
+.item:hover .qadd,.item:focus-within .qadd{transform:none}
+.qadd button{background:none;border:1px solid transparent;width:30px;height:26px}
+.qadd button:hover{border-color:var(--ink)}
+.item .meta{display:flex;justify-content:space-between;gap:.5rem;padding-top:.7rem;text-transform:uppercase}
+.item .meta .nm{font-weight:600}
+.item .sub{color:var(--grey);display:flex;justify-content:space-between}
+.qv{background:none;border:0;text-decoration:underline;color:var(--grey)}
+
+/* configurator */
+.build{display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid var(--ink)}
+.stage{position:relative;background:var(--paper-2);min-height:640px;display:grid;place-items:center;border-right:1px solid var(--ink);perspective:1200px;overflow:hidden}
+.stage .tee{position:relative;width:min(470px,80%);aspect-ratio:400/440;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.stage .tee.flip{transform:rotateY(180deg)}
+.stage .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.stage .face svg{width:100%;height:100%;display:block}
+.stage .face.back{transform:rotateY(180deg)}
+.stage .lbls{position:absolute;left:1.2rem;top:1.2rem;right:1.2rem;display:flex;justify-content:space-between}
+.stage .flipb{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border:0;padding:.7rem 1.2rem;letter-spacing:.1em}
+.opts{padding:3rem 2vw;display:flex;flex-direction:column;gap:1.8rem}
+.opts h3{font-size:clamp(2.6rem,5vw,4.5rem);line-height:.85}
+.row-l{display:flex;justify-content:space-between;margin-bottom:.6rem;color:var(--grey);text-transform:uppercase}
+.sw{display:flex;gap:.5rem;flex-wrap:wrap}
+.sw button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);position:relative}
+.sw button.on::after{content:"";position:absolute;inset:-5px;border:1px solid var(--ink);border-radius:50%}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.gr button{aspect-ratio:1;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;padding:.6rem}
+.gr button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.gr svg{width:100%;height:100%}
+.tin{display:flex;border:1px solid var(--ink)}
+.tin input{flex:1;border:0;background:none;padding:.8rem;outline:none;text-transform:uppercase;min-width:0}
+.tin span{padding:.8rem;color:var(--grey)}
+.seg{display:flex;border:1px solid var(--ink)}
+.seg button{flex:1;border:0;background:none;padding:.75rem;border-right:1px solid var(--ink);text-transform:uppercase}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.addb{display:flex;justify-content:space-between;align-items:center;background:var(--red);color:#fff;border:0;padding:1.2rem 1.4rem;font-weight:600;letter-spacing:.1em;width:100%}
+
+/* size finder */
+.fit{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.fit > div{padding:3rem 2vw;border-right:1px solid var(--ink)}
+.fit > div:last-child{border:0;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.fit label{display:block;margin-bottom:1.4rem;text-transform:uppercase}
+.fit label span{float:right}
+.fit input[type=range]{width:100%;accent-color:var(--red);margin-top:.6rem}
+.sizeout{font-size:clamp(8rem,18vw,16rem);line-height:.8;color:var(--red)}
+
+/* lookbook draggable */
+.look{padding:6rem 0;overflow:hidden}
+.look .sec-h{padding:0 2vw}
+.strip{display:flex;gap:1.2rem;padding:0 2vw;width:max-content;cursor:grab}
+.strip:active{cursor:grabbing}
+.lk{width:clamp(240px,24vw,380px);flex:none;user-select:none}
+.lk .im{aspect-ratio:3/4;overflow:hidden;pointer-events:none}
+.lk .im img{filter:grayscale(.2)}
+.lk:nth-child(even){margin-top:4rem}
+.lk p{display:flex;justify-content:space-between;padding-top:.6rem;text-transform:uppercase}
+
+/* sticker */
+.sticker{position:absolute;right:6vw;top:38vh;z-index:55;width:128px;height:128px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-family:Archivo;font-variation-settings:"wdth" 62;font-weight:900;font-size:1.05rem;line-height:1;box-shadow:4px 6px 0 var(--ink);touch-action:none;user-select:none}
+.sticker .rot{animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* drawer + modal */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .4s;z-index:90}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--paper);border-left:1px solid var(--ink);z-index:95;transform:translateX(100%);transition:transform .6s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:1.2rem;border-bottom:1px solid var(--ink)}
+.dh b{font-family:Archivo;font-variation-settings:"wdth" 62;font-weight:900;font-size:2rem;text-transform:uppercase}
+.dh button{background:none;border:0}
+.lines{flex:1;overflow:auto;padding:0 1.2rem}
+.ln{display:grid;grid-template-columns:64px 1fr auto;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:center}
+.ln .th{width:64px;height:80px;background:var(--paper-2);overflow:hidden}
+.ln .q button{width:24px;height:24px;border:1px solid var(--ink);background:none}
+.ln .q span{display:inline-block;width:24px;text-align:center}
+.df{padding:1.2rem;border-top:1px solid var(--ink);display:grid;gap:.4rem}
+.df .r{display:flex;justify-content:space-between;text-transform:uppercase}
+.df .tot{font-family:Archivo;font-variation-settings:"wdth" 62;font-weight:900;font-size:2.4rem;line-height:1}
+.meter{height:4px;background:var(--line);margin:.4rem 0}.meter i{display:block;height:100%;background:var(--red);transition:width .5s var(--ease)}
+.ck{background:var(--ink);color:var(--paper);border:0;padding:1.1rem;letter-spacing:.12em;margin-top:.5rem}
+.modal{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:2vw;pointer-events:none;visibility:hidden}
+.modal.on{pointer-events:auto;visibility:visible}
+.mbox{width:min(980px,100%);max-height:92vh;overflow:auto;background:var(--paper);border:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease)}
+.modal.on .mbox{clip-path:inset(0 0 0 0)}
+.mbox .im{aspect-ratio:3/4}
+.mbox .tx{padding:2rem;display:flex;flex-direction:column;gap:1rem}
+.mbox h3{font-size:3.4rem;line-height:.85}
+.mbox table{border-collapse:collapse;width:100%}
+.mbox td,.mbox th{border:1px solid var(--line);padding:.4rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,200%);background:var(--ink);color:var(--paper);padding:.9rem 1.3rem;z-index:99;transition:transform .5s var(--ease);text-transform:uppercase;letter-spacing:.06em}
+.toast.on{transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--ink);padding:2rem 2vw 1.4rem;overflow:hidden}
+.fbig{font-size:clamp(5rem,23vw,26rem);line-height:.78;white-space:nowrap}
+.frow{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem;text-transform:uppercase}
+
+@media(max-width:900px){
+  header nav{display:none}header{grid-template-columns:1fr auto}header .logo{display:none}
+  .model{width:56vw}.hcap.l,.hcap.r{display:none}
+  .drop,.build,.fit{grid-template-columns:1fr}.drop > div:first-child,.stage,.fit > div{border-right:0;border-bottom:1px solid var(--ink)}
+  .grid{grid-template-columns:1fr 1fr}
+  .mbox{grid-template-columns:1fr}
+  .sticker{width:92px;height:92px;font-size:.8rem;right:4vw;top:auto;bottom:6rem}
+  .stage{min-height:460px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="dot" id="dot"></div>
+
+<div class="enter" id="enter">
+  <img decoding="async" class="bgimg" src="https://images.unsplash.com/photo-1687910623555-25c1df52d708?auto=format&fit=crop&w=1800&q=70" alt="">
+  <div class="top up"><span>THREAD/THEORY®</span><span>Drop 07 / SS26</span></div>
+  <div class="mid"><div><p class="up">A studio in Orlando West, Soweto. Heavyweight cotton, small runs, every piece stitched by hand. When a drop sells out, it's gone.</p><button class="go br" id="goBtn">Enter the drop</button></div></div>
+  <div class="bot up"><span id="enterClock">JHB --:--</span><span>Opens on its own in <b id="autoN">6</b>s</span></div>
+</div>
+
+<header>
+  <nav class="up"><a href="#shop" class="br" data-scr>Shop</a><a href="#build" class="br" data-scr>Build a tee</a><a href="#look" class="br" data-scr>Lookbook</a></nav>
+  <a class="logo" href="#top">THREAD/THEORY®</a>
+  <div class="right up"><button class="br" id="fitBtn" data-scr>Size finder</button><button class="br" id="cartBtn">Cart (<span id="cartN">0</span>)</button></div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="hw a cond" id="hwA">Thread<sup>®</sup></div>
+  <div class="model" id="model"><img decoding="async" src="https://images.unsplash.com/photo-1722625957003-4f1f1f6942e3?auto=format&fit=crop&w=1000&q=80" alt="A model in streetwear standing against a white wall"></div>
+  <div class="hw b cond" id="hwB">Theory</div>
+  <div class="hcap l up"><b>This is a space for slow clothing.</b>Twelve pieces a season. Cut, sewn and printed within ten kilometres of the studio.</div>
+  <div class="hcap r up"><b class="br">About the studio</b>Founded in 2021 by two pattern-cutters who were tired of fast fashion. Small, local, and on purpose.</div>
+  <div class="hcap bl up"><a href="#shop" class="br">Explore the drop</a></div>
+  <div class="hcap mid up" id="tz">Orlando West · 26.23° S</div>
+</section>
+
+<section class="drop">
+  <div><span class="up br">Next drop</span><p class="cond" style="font-size:clamp(2.4rem,5vw,4.5rem);line-height:.85;margin-top:1rem">Drop 08:<br>"Taxi rank"</p><p class="up" style="margin-top:1rem;color:var(--grey)">Friday, 18:00 SAST. Only 150 pieces.</p></div>
+  <div>
+    <div class="clock cond" id="clock"></div>
+    <form class="notify" id="notify"><input type="email" required placeholder="EMAIL FOR EARLY ACCESS" aria-label="Email"><button class="up">Notify me</button></form>
+    <p class="up" id="notifyMsg" style="margin-top:.6rem;color:var(--grey)"></p>
+  </div>
+</section>
+
+<div class="curve" aria-hidden="true"><svg viewBox="0 0 1440 160"><path id="cpath" d="M-200 110 Q 360 -10 720 90 T 1640 70" fill="none"/><text><textPath id="ctext" href="#cpath" startOffset="0">MADE IN SOWETO ✦ WORN EVERYWHERE ✦ MADE IN SOWETO ✦ WORN EVERYWHERE ✦ MADE IN SOWETO ✦ WORN EVERYWHERE ✦ MADE IN SOWETO ✦ WORN EVERYWHERE ✦</textPath></text></svg></div>
+
+<section class="sec" id="shop">
+  <div class="sec-h"><h2 class="cond">Drop 07</h2><div class="ftabs up" id="ftabs"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="build" id="build">
+  <div class="stage">
+    <div class="lbls up"><span class="br" id="sideLbl">Front</span><span class="br">Live preview</span></div>
+    <div class="tee" id="tee"><div class="face front"><svg id="teeFront" viewBox="0 0 400 440"></svg></div><div class="face back"><svg id="teeBack" viewBox="0 0 400 440"></svg></div></div>
+    <button class="flipb up" id="flip">↻ Show the back</button>
+  </div>
+  <div class="opts">
+    <div><span class="up br">Studio customs</span><h3 class="cond" style="margin-top:.8rem">Build your<br>own tee</h3></div>
+    <div><div class="row-l"><span>Colour</span><span id="colName"></span></div><div class="sw" id="colours"></div></div>
+    <div><div class="row-l"><span>Graphic</span><span id="grName"></span></div><div class="gr" id="graphics"></div></div>
+    <div><div class="row-l"><span>Your text (back)</span><span id="txtN">0/12</span></div><div class="tin"><input id="txt" maxlength="12" placeholder="E.G. KASI KID"><span>R80</span></div></div>
+    <div><div class="row-l"><span>Size</span><span id="sizeHint">Not sure? Use the size finder</span></div><div class="seg" id="sizes"></div></div>
+    <button class="addb up" id="addCustom"><span>Add custom tee</span><span id="customPrice">R550</span></button>
+  </div>
+</section>
+
+<section class="fit" id="fit">
+  <div><span class="up br">Size finder</span><p class="cond" style="font-size:clamp(2.6rem,5vw,4.5rem);line-height:.85;margin:1rem 0">Find your<br>fit</p><p class="up" style="color:var(--grey)">Our cut is boxy and drops at the shoulder. Most people take their usual size.</p></div>
+  <div>
+    <label>Height <span id="vH"></span><input type="range" id="fH" min="150" max="200" value="175"></label>
+    <label>Weight <span id="vW"></span><input type="range" id="fW" min="45" max="130" value="72"></label>
+    <div class="row-l"><span>How do you like it?</span></div>
+    <div class="seg" id="fitPref"><button data-p="-1">Fitted</button><button data-p="0" class="on">Regular</button><button data-p="1">Oversized</button></div>
+  </div>
+  <div><span class="up br">We recommend</span><div class="sizeout cond" id="sizeOut">M</div><p class="up" id="sizeWhy"></p><button class="ck up" id="useSize" style="margin-top:1rem;background:var(--red)">Use this size</button></div>
+</section>
+
+<section class="look" id="look">
+  <div class="sec-h"><h2 class="cond" style="font-size:clamp(3.5rem,10vw,10rem);line-height:.8">Lookbook</h2><span class="up br">Drag to explore</span></div>
+  <div class="strip" id="strip"></div>
+</section>
+</main>
+
+<footer>
+  <div class="fbig cond">Thread/Theory</div>
+  <div class="frow"><span>Orlando West, Soweto · Free delivery over R1 200</span><a href="#top" class="br">Back to top</a><span>Sample project: a fictional brand designed as a portfolio sample. <a href="../index.html#work" style="text-decoration:underline;text-underline-offset:.2em">Back to Stackcraft Development</a></span></div>
+</footer>
+
+<div class="sticker" id="sticker" aria-hidden="true"><div class="rot">MADE<br>LOCAL<br>★ 26 ★</div></div>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dh"><b>Cart</b><button class="up br" id="closeCart">Close</button></div>
+  <div class="lines" id="lines" data-lenis-prevent></div>
+  <div class="df"><div class="r"><span>Subtotal</span><span id="sub"></span></div><div class="r"><span>Delivery</span><span id="del"></span></div>
+    <div class="meter"><i id="meter"></i></div><p class="up" id="shipMsg" style="color:var(--grey)"></p>
+    <div class="r" style="align-items:end"><span>Total</span><span class="tot" id="tot"></span></div><button class="ck up" id="checkout">Checkout</button></div>
+</aside>
+<div class="modal" id="modal"><div class="mbox" id="mbox" data-lenis-prevent></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/SplitText.min.js"></script>
+<script src="../vendor/Draggable.min.js"></script>
+<script src="../vendor/InertiaPlugin.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText, Draggable, InertiaPlugin);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R = n => 'R' + n.toLocaleString('en-ZA');
+const IMG = (id, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+let lenis = null;
+if (!reduce) { lenis = new Lenis({ lerp: .09 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+const goTo = sel => { const t = $(sel); if (!t) return; lenis ? lenis.scrollTo(t, { offset: -50, duration: 1.5 }) : t.scrollIntoView({ behavior: 'smooth' }); };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) { e.preventDefault(); goTo(a.getAttribute('href')); } });
+
+/* cursor */
+const dot = $('#dot'), dx = gsap.quickTo(dot, 'x', { duration: .25, ease: 'power3' }), dy = gsap.quickTo(dot, 'y', { duration: .25, ease: 'power3' });
+addEventListener('pointermove', e => { dx(e.clientX); dy(e.clientY); });
+document.addEventListener('pointerover', e => dot.classList.toggle('big', !!e.target.closest('.item .shot, .lk, #sticker, .stage')));
+
+/* decrypt / scramble text (adapted from React Bits DecryptedText) */
+const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*';
+function scramble(el, final = el.dataset.t || el.textContent) { el.dataset.t = final; let f = 0; clearInterval(el._s);
+  el._s = setInterval(() => { el.textContent = final.split('').map((c, i) => c === ' ' ? ' ' : i < f / 2 ? final[i] : CH[Math.random() * CH.length | 0]).join(''); if (++f > final.length * 2) { clearInterval(el._s); el.textContent = final; } }, 24); }
+document.addEventListener('mouseover', e => { const t = e.target.closest('[data-scr]'); if (t && !t.contains(e.relatedTarget)) scramble(t); });
+
+/* Johannesburg clock */
+const jhb = () => new Date().toLocaleTimeString('en-ZA', { timeZone: 'Africa/Johannesburg', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+setInterval(() => { const ec = $('#enterClock'); if (ec) ec.textContent = 'JHB ' + jhb(); $('#tz').textContent = 'Orlando West · ' + jhb() + ' SAST'; }, 1000);
+
+/* enter screen */
+let entered = false, autoT = 6;
+const autoI = setInterval(() => { autoT--; $('#autoN').textContent = autoT; if (autoT <= 0) enter(); }, 1000);
+$('#goBtn').onclick = enter;
+lenis?.stop();
+function enter() {
+  if (entered) return; entered = true; clearInterval(autoI); lenis?.start();
+  if (reduce) { $('#enter').remove(); return; }
+  gsap.timeline()
+    .to('#enter', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' })
+    .from('#hwA', { yPercent: 100, opacity: 0, duration: 1.2, ease: 'expo.out' }, '-=.5')
+    .from('#hwB', { yPercent: -100, opacity: 0, duration: 1.2, ease: 'expo.out' }, '<.1')
+    .from('#model', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'expo.inOut' }, '<')
+    .from('#model img', { scale: 1.6, duration: 1.6, ease: 'expo.out' }, '<')
+    .from('.hcap', { opacity: 0, y: 12, stagger: .08, duration: .6 }, '-=.8')
+    .from('#sticker', { scale: 0, rotation: -90, duration: .8, ease: 'back.out(2)' }, '-=.4')
+    .add(() => { $$('.hcap b, .hcap a').forEach(el => scramble(el)); $('#enter').remove(); });
+}
+
+/* hero parallax with the mouse */
+const mx = gsap.quickTo('#model', 'xPercent', { duration: 1, ease: 'power3' }), my = gsap.quickTo('#model img', 'yPercent', { duration: 1, ease: 'power3' });
+$('#hero').addEventListener('pointermove', e => { const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5; mx(-50 + nx * 6); my(ny * -5);
+  gsap.to('#hwA', { x: nx * -30, duration: 1 }); gsap.to('#hwB', { x: nx * 30, duration: 1 }); });
+gsap.set('#model', { xPercent: -50, yPercent: -50 });
+
+/* countdown to next Friday 18:00 SAST (16:00 UTC) */
+function nextDrop() { const n = new Date(), t = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), 16));
+  while (t.getUTCDay() !== 5 || t <= n) t.setUTCDate(t.getUTCDate() + 1); return t; }
+const target = nextDrop(), units = [['d', 'Days'], ['h', 'Hrs'], ['m', 'Min'], ['s', 'Sec']];
+$('#clock').innerHTML = units.map(([k, l], i) => `${i ? '<span class="sep">:</span>' : ''}<div class="unit"><span class="n"><span id="c${k}">00</span></span><small class="up" style="font-family:JetBrains Mono;font-weight:400;font-size:.7rem">${l}</small></div>`).join('');
+let last = {};
+function tick() { let s = Math.max(0, (target - new Date()) / 1000 | 0); const v = { d: s / 86400 | 0, h: (s % 86400) / 3600 | 0, m: (s % 3600) / 60 | 0, s: s % 60 };
+  for (const k in v) { const str = String(v[k]).padStart(2, '0'); if (last[k] !== str) { const el = $('#c' + k); el.textContent = str; if (last[k] !== undefined && !reduce) gsap.fromTo(el, { yPercent: -100 }, { yPercent: 0, duration: .5, ease: 'expo.out' }); last[k] = str; } } }
+tick(); setInterval(tick, 1000);
+$('#notify').onsubmit = e => { e.preventDefault(); $('#notifyMsg').textContent = '✓ You\'re on the early-access list (demo: no email was stored).'; e.target.reset(); };
+
+/* curved loop */
+let off = 0, cv = 0;
+const onScreen = (el, cb) => { if (!el) return; new IntersectionObserver(([e]) => cb(e.isIntersecting), { rootMargin: '100px' }).observe(el); };
+// the curved text only re-flows while it is on screen
+let curveVis = true; const ctext = $('#ctext'); onScreen(document.querySelector('.curve'), v => curveVis = v);
+gsap.ticker.add(() => { if (!curveVis) return; const v = lenis ? lenis.velocity : 0; cv += (v - cv) * .08; off = (off - .06 - cv * .02) % 50; ctext.setAttribute('startOffset', off.toFixed(3) + '%'); });
+
+/* products */
+const P = [
+  { id: 1, n: 'Orlando heavy tee', k: 'tops', p: 450, img: ['1778759335271-91d85dacaf96', '1626286199395-9b1def993a59'], c: 'Washed black', tag: '' },
+  { id: 2, n: 'Vilakazi hoodie', k: 'tops', p: 1100, img: ['1564557287817-3785e38ec1f5', '1611817757591-c3f345024273'], c: 'Concrete grey', tag: 'Low stock' },
+  { id: 3, n: 'Rank jacket', k: 'outer', p: 1650, img: ['1642400997428-a575ce05ce0c', '1576775068668-c147f14c36f7'], c: 'Signal red', tag: '' },
+  { id: 4, n: 'Studio hoodie', k: 'tops', p: 1050, img: ['1688111421205-a0a85415b224', '1611817757591-c3f345024273'], c: 'Bone', tag: 'New' },
+  { id: 5, n: 'Stairwell hoodie', k: 'tops', p: 1100, img: ['1578768079052-aa76e52ff62e', '1517841905240-472988babdf9'], c: 'Rust', tag: '' },
+  { id: 6, n: 'Kasi utility vest', k: 'outer', p: 1250, img: ['1556940114-7e0900e48a86', '1532332248682-206cc786359f'], c: 'Teal / blue', tag: 'Last 6' },
+  { id: 7, n: 'Corner tee', k: 'tops', p: 480, img: ['1626286199395-9b1def993a59', '1531901599143-df5010ab9438'], c: 'Optic white', tag: '' },
+  { id: 8, n: 'Night shift set', k: 'outer', p: 1890, img: ['1596389662344-80f794f1ca99', '1687910623555-25c1df52d708'], c: 'Black', tag: 'New' }
+];
+const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+let filt = 'all';
+[['all', 'All'], ['tops', 'Tops'], ['outer', 'Outerwear']].forEach(([k, l]) => { const b = document.createElement('button'); b.textContent = l; b.dataset.k = k; b.onclick = () => { filt = k; drawGrid(true); }; $('#ftabs').appendChild(b); });
+function drawGrid(anim) {
+  $$('#ftabs button').forEach(b => b.classList.toggle('on', b.dataset.k === filt));
+  $('#grid').innerHTML = P.filter(p => filt === 'all' || p.k === filt).map((p, i) => `<article class="item">
+    <div class="shot">${p.tag ? `<span class="tag up">${p.tag}</span>` : ''}<img decoding="async" src="${IMG(p.img[0])}" alt="${p.n}" loading="lazy"><img decoding="async" class="b" src="${IMG(p.img[1])}" alt="" loading="lazy">
+      <div class="qadd up"><span>Quick add</span><span>${['S', 'M', 'L', 'XL'].map(s => `<button data-add="${p.id}" data-s="${s}">${s}</button>`).join('')}</span></div></div>
+    <div class="meta"><span class="nm" data-scr>${p.n}</span><span>${R(p.p)}</span></div><div class="sub up"><span>${p.c}</span><button class="qv up" data-qv="${p.id}">Quick view</button></div></article>`).join('');
+  if (anim) gsap.from('#grid .item', { y: 40, opacity: 0, stagger: .05, duration: .7, ease: 'expo.out' });
+}
+drawGrid();
+$('#grid').addEventListener('click', e => { const a = e.target.closest('[data-add]'); if (a) { addToCart({ id: +a.dataset.add, size: a.dataset.s }); return; } const q = e.target.closest('[data-qv]'); if (q) quickView(+q.dataset.qv); });
+
+function quickView(id) { const p = P.find(x => x.id === id); let sz = null;
+  $('#mbox').innerHTML = `<div class="im"><img decoding="async" src="${IMG(p.img[0], 1100)}" alt="${p.n}"></div><div class="tx"><div style="display:flex;justify-content:space-between" class="up"><span class="br">${p.c}</span><button class="br up" style="background:none;border:0" id="mClose">Close</button></div>
+    <h3 class="cond">${p.n}</h3><p class="up" style="font-size:1rem">${R(p.p)}</p><p>Made from 320 gsm organic cotton in a boxy, dropped-shoulder cut. Garment-dyed, so each piece is a little different. Made in Soweto.</p>
+    <div class="seg" id="mSizes">${SIZES.map(s => `<button>${s}</button>`).join('')}</div>
+    <table class="up"><tr><th>Size</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr><tr><td>Chest cm</td><td>104</td><td>110</td><td>116</td><td>122</td><td>128</td><td>134</td></tr><tr><td>Length cm</td><td>66</td><td>69</td><td>72</td><td>75</td><td>78</td><td>80</td></tr></table>
+    <button class="addb up" id="mAdd"><span>Add to cart</span><span>${R(p.p)}</span></button><p class="up" id="mMsg" style="color:var(--red)"></p></div>`;
+  $('#modal').classList.add('on'); $('#shade').classList.add('on'); lenis?.stop();
+  $('#mSizes').onclick = e => { const b = e.target.closest('button'); if (!b) return; sz = b.textContent; $$('#mSizes button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#mAdd').onclick = () => { if (!sz) { $('#mMsg').textContent = 'Choose a size first.'; return; } addToCart({ id, size: sz }); closeAll(); };
+  $('#mClose').onclick = closeAll; }
+
+/* tee configurator */
+const COLS = [['Washed black', '#1b1b1b', '#efede8'], ['Bone', '#e9e2d2', '#0e0e0e'], ['Signal red', '#e2381c', '#fff'], ['Olive', '#5a5e3c', '#efede8'], ['Sky', '#b9cde0', '#0e0e0e']];
+const GR = {
+  none: ['Blank', ''],
+  star: ['Star', '<path d="M50 8 61 38 94 38 67 57 77 90 50 70 23 90 33 57 6 38 39 38Z" fill="currentColor"/>'],
+  taxi: ['Taxi', '<rect x="10" y="38" width="80" height="34" rx="8" fill="currentColor"/><path d="M22 38 32 20H68L78 38Z" fill="currentColor"/><circle cx="28" cy="74" r="8" fill="currentColor"/><circle cx="72" cy="74" r="8" fill="currentColor"/>'],
+  wave: ['Signal', '<path d="M4 50 Q 16 20 28 50 T 52 50 T 76 50 T 100 50" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/>'],
+  logo: ['T/T mark', '<text x="50" y="68" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="52" style="font-variation-settings:\'wdth\' 62" fill="currentColor">T/T</text>']
+};
+const cfg = { col: 0, gr: 'star', txt: '', size: '' };
+let flipped = false;
+const teePath = 'M120 30 Q200 70 280 30 L380 90 L340 170 L300 150 L300 420 L100 420 L100 150 L60 170 L20 90 Z';
+function drawTee() {
+  const [cn, fill, ink] = COLS[cfg.col], g = GR[cfg.gr];
+  const shadow = '<path d="' + teePath + '" fill="url(#sh)" opacity=".35"/>';
+  const defs = `<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>`;
+  $('#teeFront').innerHTML = defs + `<path d="${teePath}" fill="${fill}" stroke="rgba(0,0,0,.25)"/><path d="M160 46 Q200 76 240 46" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/>${shadow}
+    <g transform="translate(150 130)" style="color:${ink}"><svg width="100" height="100" viewBox="0 0 100 100">${g[1]}</svg></g>`;
+  $('#teeBack').innerHTML = defs + `<path d="${teePath}" fill="${fill}" stroke="rgba(0,0,0,.25)"/><path d="M160 40 Q200 52 240 40" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/>${shadow}
+    <text x="200" y="200" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="${cfg.txt.length > 8 ? 40 : 54}" style="font-variation-settings:'wdth' 62" fill="${ink}">${(cfg.txt || 'YOUR TEXT').replace(/[<>&]/g, '')}</text>
+    <text x="200" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="11" letter-spacing="3" fill="${ink}" opacity=".7">THREAD/THEORY · SOWETO</text>`;
+  $('#colName').textContent = cn; $('#grName').textContent = g[0]; $('#txtN').textContent = cfg.txt.length + '/12';
+  $('#customPrice').textContent = R(customPrice());
+  $$('#colours button').forEach((b, i) => b.classList.toggle('on', i === cfg.col)); $$('#graphics button').forEach(b => b.classList.toggle('on', b.dataset.g === cfg.gr)); $$('#sizes button').forEach(b => b.classList.toggle('on', b.textContent === cfg.size));
+}
+const customPrice = () => 550 + (cfg.txt ? 80 : 0) + (cfg.gr !== 'none' ? 0 : -50);
+COLS.forEach(([n, f], i) => { const b = document.createElement('button'); b.style.background = f; b.title = n; b.setAttribute('aria-label', n); b.onclick = () => { cfg.col = i; drawTee(); gsap.fromTo('#tee', { scale: .96 }, { scale: 1, duration: .5, ease: 'back.out(3)' }); }; $('#colours').appendChild(b); });
+Object.entries(GR).forEach(([k, [n, svg]]) => { const b = document.createElement('button'); b.dataset.g = k; b.title = n; b.innerHTML = svg ? `<svg viewBox="0 0 100 100">${svg}</svg>` : '<span class="up">None</span>'; b.onclick = () => { cfg.gr = k; if (flipped) flip(); drawTee(); }; $('#graphics').appendChild(b); });
+SIZES.forEach(s => { const b = document.createElement('button'); b.textContent = s; b.onclick = () => { cfg.size = s; drawTee(); }; $('#sizes').appendChild(b); });
+$('#txt').oninput = e => { cfg.txt = e.target.value.toUpperCase(); if (!flipped) flip(); drawTee(); };
+function flip() { flipped = !flipped; $('#tee').classList.toggle('flip', flipped); $('#sideLbl').textContent = flipped ? 'Back' : 'Front'; $('#flip').textContent = flipped ? '↻ Show the front' : '↻ Show the back'; }
+$('#flip').onclick = flip;
+$('#addCustom').onclick = () => { if (!cfg.size) { $('#sizeHint').textContent = '← pick a size'; $('#sizeHint').style.color = 'var(--red)'; gsap.fromTo('#sizes', { x: -8 }, { x: 0, duration: .5, ease: 'elastic.out(1,.3)' }); return; }
+  addToCart({ custom: true, size: cfg.size, label: `Custom tee · ${COLS[cfg.col][0]} · ${GR[cfg.gr][0]}${cfg.txt ? ` · "${cfg.txt}"` : ''}`, price: customPrice(), swatch: COLS[cfg.col][1] }); };
+drawTee();
+
+/* size finder */
+let pref = 0, rec = 'M';
+function fit() { const h = +$('#fH').value, w = +$('#fW').value; $('#vH').textContent = h + ' cm'; $('#vW').textContent = w + ' kg';
+  const bmiScore = (w / ((h / 100) ** 2) - 22) / 3.2, hScore = (h - 175) / 9; let idx = Math.round(2 + bmiScore * .7 + hScore * .5 + pref); idx = Math.max(0, Math.min(5, idx));
+  rec = SIZES[idx]; $('#sizeOut').textContent = rec;
+  $('#sizeWhy').textContent = `Based on ${h} cm and ${w} kg with a ${['fitted', 'regular', 'oversized'][pref + 1]} fit. Chest ${[104, 110, 116, 122, 128, 134][idx]} cm.`;
+  gsap.fromTo('#sizeOut', { scale: .9 }, { scale: 1, duration: .4, ease: 'back.out(3)' }); }
+$('#fH').oninput = fit; $('#fW').oninput = fit;
+$('#fitPref').onclick = e => { const b = e.target.closest('button'); if (!b) return; pref = +b.dataset.p; $$('#fitPref button').forEach(x => x.classList.toggle('on', x === b)); fit(); };
+$('#useSize').onclick = () => { cfg.size = rec; drawTee(); toast(`Size ${rec} selected for your custom tee`); goTo('#build'); };
+$('#fitBtn').onclick = () => goTo('#fit');
+fit();
+
+/* lookbook */
+const LOOK = [['1722625957003-4f1f1f6942e3', 'Look 01', 'Orlando tee'], ['1642400997428-a575ce05ce0c', 'Look 02', 'Rank jacket'], ['1578768079052-aa76e52ff62e', 'Look 03', 'Stairwell hoodie'], ['1688111421205-a0a85415b224', 'Look 04', 'Studio hoodie'], ['1596389662344-80f794f1ca99', 'Look 05', 'Night shift set'], ['1564557287817-3785e38ec1f5', 'Look 06', 'Vilakazi hoodie'], ['1576775068668-c147f14c36f7', 'Look 07', 'Layered']];
+$('#strip').innerHTML = LOOK.map(([id, a, b]) => `<figure class="lk"><div class="im"><img decoding="async" src="${IMG(id, 800)}" alt="${b}" draggable="false"></div><p><span>${a}</span><span>${b}</span></p></figure>`).join('');
+addEventListener('load', () => Draggable.create('#strip', { type: 'x', inertia: true, bounds: { minX: Math.min(0, innerWidth - $('#strip').scrollWidth), maxX: 0 }, edgeResistance: .85 }));
+
+/* sticker (drag anywhere) */
+Draggable.create('#sticker', { type: 'x,y', inertia: true, bounds: document.body, onPress() { gsap.to(this.target, { scale: 1.1, rotation: -8, duration: .2 }) }, onRelease() { gsap.to(this.target, { scale: 1, rotation: 0, duration: .6, ease: 'elastic.out(1,.4)' }) } });
+
+/* cart */
+const cart = [];
+function addToCart(o) {
+  const key = o.custom ? o.label + o.size : o.id + '|' + o.size, ex = cart.find(l => l.key === key);
+  if (ex) ex.q++; else cart.push({ key, q: 1, ...o });
+  drawCart(); toast(o.custom ? 'Custom tee added' : `${P.find(p => p.id === o.id).n} · ${o.size} added`);
+  gsap.fromTo('#cartBtn', { scale: 1.3 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.3)' });
+}
+const FREE = 1200, DEL = 99;
+function drawCart() {
+  let sub = 0, n = 0;
+  $('#lines').innerHTML = cart.length ? cart.map((l, i) => { const p = l.custom ? null : P.find(x => x.id === l.id), price = l.custom ? l.price : p.p; sub += price * l.q; n += l.q;
+    return `<div class="ln"><div class="th">${l.custom ? `<div style="width:100%;height:100%;background:${l.swatch}"></div>` : `<img decoding="async" src="${IMG(p.img[0], 200)}" alt="">`}</div>
+      <div class="up"><b>${l.custom ? l.label : p.n}</b><br>Size ${l.size} · ${R(price)}</div><div class="q"><button data-i="${i}" data-d="-1">−</button><span>${l.q}</span><button data-i="${i}" data-d="1">+</button></div></div>`; }).join('')
+    : '<p class="up" style="padding:2rem 0;color:var(--grey)">Your cart is empty.</p>';
+  const del = sub === 0 || sub >= FREE ? 0 : DEL;
+  $('#sub').textContent = R(sub); $('#del').textContent = del ? R(del) : 'Free'; $('#tot').textContent = R(sub + del); $('#cartN').textContent = n;
+  $('#meter').style.width = Math.min(100, sub / FREE * 100) + '%'; $('#shipMsg').textContent = sub >= FREE ? '✓ Free delivery unlocked' : `${R(FREE - sub)} away from free delivery`;
+}
+$('#lines').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const l = cart[+b.dataset.i]; l.q += +b.dataset.d; if (l.q <= 0) cart.splice(+b.dataset.i, 1); drawCart(); };
+function openCart() { $('#drawer').classList.add('on'); $('#shade').classList.add('on'); lenis?.stop(); }
+function closeAll() { $('#drawer').classList.remove('on'); $('#modal').classList.remove('on'); $('#shade').classList.remove('on'); lenis?.start(); }
+$('#cartBtn').onclick = openCart; $('#closeCart').onclick = closeAll; $('#shade').onclick = closeAll;
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeAll(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+$('#checkout').onclick = () => toast('Demo store: no payment is taken');
+let tt; function toast(m) { $('#toast').textContent = m; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 2200); }
+drawCart();
+
+/* scroll motion */
+if (!reduce) {
+  gsap.to('#hwA', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('#hwB', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('#model img', { scale: 1.35, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  $$('.sec-h h2, .opts h3, .fit .cond, .drop .cond').forEach(h => { const s = new SplitText(h, { type: 'chars' }); gsap.from(s.chars, { yPercent: 100, opacity: 0, stagger: .025, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }); });
+  gsap.from('.fbig', { xPercent: 30, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+}
+</script>
+</body>
+</html>

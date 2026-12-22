@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Yard · Strength & conditioning, Braamfontein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/lenis.css">
+<style>
+:root{--ink:#0b0b0b;--ink-2:#151515;--ink-3:#222;--lime:#d4ff3a;--bone:#ecebe6;--grey:#8b8a85;--red:#ff4d2e;--ease:cubic-bezier(.75,0,.15,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{color:var(--bone);font-family:"Space Grotesk",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--lime);color:var(--ink)}
+.mono{font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.flex{font-family:"Roboto Flex",sans-serif}
+.lime{color:var(--lime)}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--lime);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem}
+.loader svg{width:min(560px,80vw);height:120px}
+.loader path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.loader .bpm{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:clamp(3rem,9vw,7rem);line-height:1}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1rem 3vw;mix-blend-mode:difference;color:#fff}
+.logo{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:1.5rem;letter-spacing:-.02em}
+header nav{display:flex;gap:2.2rem}
+.scr{display:inline-block}
+.coach-dot{display:inline-flex;align-items:center;gap:.5rem}
+.coach-dot i{width:8px;height:8px;border-radius:50%;background:#555}
+.coach-dot.on i{background:var(--lime);box-shadow:0 0 0 4px rgba(212,255,58,.25);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.4}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{filter:grayscale(1) contrast(1.25) brightness(.8)}
+.hero .ph::after{content:"";position:absolute;inset:0;background:var(--lime);mix-blend-mode:multiply;opacity:.9}
+.hero .ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,11,11,.2),rgba(11,11,11,.0) 40%,rgba(11,11,11,.95))}
+.grain{position:absolute;inset:0;z-index:2;opacity:.18;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.hero-in{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3vw 2rem}
+#press{display:flex;justify-content:space-between;width:100%;font-family:"Roboto Flex";color:var(--bone);line-height:.78;user-select:none;text-transform:uppercase;font-size:clamp(4rem,17vw,19rem)}
+#press span{display:inline-block;font-variation-settings:"wdth" 100,"wght" 500;will-change:font-variation-settings}
+.hero-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;border-top:1px solid rgba(236,235,230,.25);padding-top:1.2rem;margin-top:1.4rem}
+.hero-meta b{display:block;font-size:1.05rem;margin-top:.3rem}
+.counter b{font-family:"Roboto Flex";font-variation-settings:"wdth" 130,"wght" 800;font-size:2rem;color:var(--lime)}
+
+/* marquee */
+.vel{padding:2.5rem 0;overflow:hidden;border-bottom:1px solid var(--ink-3)}
+.vel-row{display:flex;white-space:nowrap;font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:clamp(3rem,9vw,8rem);line-height:1;text-transform:uppercase;will-change:transform}
+.vel-row span{padding-right:.4em}
+.vel-row.out{color:transparent;-webkit-text-stroke:1.5px var(--bone)}
+.vel-row .star{color:var(--lime);-webkit-text-stroke:0}
+
+section{position:relative;padding:8rem 3vw}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+h2{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:clamp(3rem,8vw,7.5rem);line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
+h2 .o{color:transparent;-webkit-text-stroke:1.5px var(--bone)}
+.lead{max-width:26rem;color:var(--grey);font-size:1.05rem;line-height:1.55}
+
+/* stacking programs */
+.stack{position:relative}
+.pcard{position:sticky;top:6rem;height:76vh;min-height:520px;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;margin-bottom:3vh;transform-origin:50% 0}
+.pcard:nth-child(1){background:var(--bone);color:var(--ink)}
+.pcard:nth-child(2){background:var(--lime);color:var(--ink)}
+.pcard:nth-child(3){background:#1c1c1c;color:var(--bone)}
+.pcard .tx{padding:3rem;display:flex;flex-direction:column;justify-content:space-between}
+.pcard .nm{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:clamp(3.4rem,7vw,6.5rem);line-height:.85;text-transform:uppercase}
+.pcard ul{list-style:none;display:grid;gap:.5rem;margin-top:1.4rem}
+.pcard li{display:flex;justify-content:space-between;border-bottom:1px solid currentColor;padding:.5rem 0;font-size:.95rem;opacity:.9}
+.pcard .im{position:relative}
+.pcard .im img{filter:grayscale(1) contrast(1.15)}
+
+/* busyness */
+.busy{display:grid;grid-template-columns:1fr 2fr;gap:4vw;align-items:end}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+.tab{border:1px solid var(--ink-3);background:none;padding:.55rem .9rem;border-radius:99px;font-family:"Space Mono";font-size:.75rem;text-transform:uppercase}
+.tab.on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.chart{position:relative;height:320px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid var(--ink-3);padding-top:2.5rem}
+.bar{flex:1;background:var(--ink-3);border-radius:6px 6px 0 0;position:relative;transition:background .25s;cursor:pointer;min-height:4px}
+.bar:hover,.bar.hl{background:var(--bone)}
+.bar.now{background:var(--lime)}
+.bar.now::before{content:"NOW";position:absolute;top:-1.6rem;left:50%;transform:translateX(-50%);font-family:"Space Mono";font-size:.65rem;color:var(--lime)}
+.hours{display:flex;gap:6px;margin-top:.5rem}.hours span{flex:1;text-align:center;font-family:"Space Mono";font-size:.6rem;color:var(--grey)}
+.tip{position:absolute;top:0;left:0;background:var(--bone);color:var(--ink);padding:.4rem .7rem;border-radius:8px;font-size:.8rem;pointer-events:none;opacity:0;transform:translate(-50%,-110%);white-space:nowrap;font-weight:700}
+.verdict{font-family:"Roboto Flex";font-variation-settings:"wdth" 120,"wght" 700;font-size:1.6rem;margin-top:1.5rem;line-height:1.15}
+
+/* plate loader */
+.plates{display:grid;grid-template-columns:1fr 1.3fr;gap:4vw;background:var(--ink-2);border-radius:32px;margin:0 2vw;padding:5rem 3vw}
+.kg{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:clamp(5rem,12vw,10rem);line-height:.8;color:var(--lime)}
+.kg small{font-size:.3em;color:var(--bone)}
+input[type=range]{width:100%;accent-color:var(--lime);margin:1.4rem 0 .4rem}
+.bar-viz{height:220px;position:relative;display:flex;align-items:center;justify-content:center;margin:1rem 0 2rem}
+.shaft{position:absolute;left:0;right:0;height:14px;background:linear-gradient(#bbb,#666);border-radius:4px}
+.sleeve{position:absolute;height:26px;width:24%;background:linear-gradient(#ddd,#777);border-radius:4px}
+.sleeve.l{left:2%}.sleeve.r{right:2%}
+.side{position:absolute;display:flex;align-items:center;gap:3px;height:100%}
+.side.l{right:calc(50% + 21%);flex-direction:row-reverse}.side.r{left:calc(50% + 21%)}
+.plate{width:16px;border-radius:4px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.collar{width:10px;height:44px;background:#999;border-radius:3px}
+.legendp{display:flex;gap:1rem;flex-wrap:wrap;font-family:"Space Mono";font-size:.72rem;color:var(--grey)}
+.legendp i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;vertical-align:middle}
+.orm{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+.orm label{display:grid;gap:.4rem;font-family:"Space Mono";font-size:.72rem;text-transform:uppercase;color:var(--grey)}
+.orm input{background:var(--ink);border:1px solid var(--ink-3);color:var(--bone);padding:.8rem;border-radius:10px;font:inherit;font-size:1.1rem}
+.pct{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin-top:1rem}
+.pct button{border:1px solid var(--ink-3);background:none;border-radius:10px;padding:.6rem .2rem;text-align:center}
+.pct button b{display:block;font-size:1.05rem}
+.pct button small{font-family:"Space Mono";font-size:.62rem;color:var(--grey)}
+.pct button:hover{border-color:var(--lime)}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}
+.qbox{border:1px solid var(--ink-3);border-radius:28px;padding:2.4rem;min-height:420px;position:relative;overflow:hidden}
+.qprog{display:flex;gap:.4rem;margin-bottom:2rem}.qprog i{flex:1;height:4px;border-radius:4px;background:var(--ink-3)}.qprog i.on{background:var(--lime)}
+.qq{font-family:"Roboto Flex";font-variation-settings:"wdth" 130,"wght" 800;font-size:2rem;line-height:1.05;margin-bottom:1.5rem}
+.opts{display:grid;gap:.6rem}
+.opt{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--ink-3);background:none;border-radius:16px;padding:1.1rem 1.2rem;text-align:left;font-size:1.05rem;transition:.25s}
+.opt:hover{border-color:var(--lime);padding-left:1.6rem}
+.opt span{font-family:"Space Mono";font-size:.7rem;color:var(--grey)}
+.result h3{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:4rem;line-height:.9;text-transform:uppercase;color:var(--lime)}
+
+/* timetable */
+.tt{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:2rem}
+.cls{border:1px solid var(--ink-3);border-radius:20px;padding:1.4rem;display:flex;flex-direction:column;gap:.9rem;background:var(--ink-2);transition:border-color .3s}
+.cls:hover{border-color:var(--grey)}
+.cls .top{display:flex;justify-content:space-between;align-items:start}
+.cls .time{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:2.6rem;line-height:.9}
+.tag{font-family:"Space Mono";font-size:.65rem;text-transform:uppercase;padding:.25rem .55rem;border-radius:99px}
+.t-s{background:var(--lime);color:var(--ink)}.t-c{background:var(--red);color:#fff}.t-m{background:var(--bone);color:var(--ink)}
+.cap{height:6px;border-radius:6px;background:var(--ink-3);overflow:hidden}.cap i{display:block;height:100%;background:var(--bone);transition:width .6s var(--ease)}
+.cls .row{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--grey)}
+.bk{border:0;background:var(--bone);color:var(--ink);padding:.7rem 1.1rem;border-radius:99px;font-weight:700}
+.bk.done{background:var(--lime)}.bk.wait{background:none;border:1px solid var(--grey);color:var(--bone)}
+
+/* pricing */
+.billing{display:inline-flex;border:1px solid var(--ink-3);border-radius:99px;padding:4px;position:relative}
+.billing button{border:0;background:none;padding:.6rem 1.2rem;border-radius:99px;position:relative;z-index:1;font-family:"Space Mono";font-size:.75rem;text-transform:uppercase}
+.billing .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:99px;background:var(--lime);transition:.4s var(--ease)}
+.billing button.on{color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.plan{border:1px solid var(--ink-3);border-radius:28px;padding:2.2rem;display:flex;flex-direction:column;gap:1.2rem;min-height:440px}
+.plan.hot{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.plan .pr{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:4.2rem;line-height:.9}
+.plan .pr small{font-family:"Space Grotesk";font-size:.95rem;font-weight:500}
+.plan ul{list-style:none;flex:1;display:grid;gap:.4rem;align-content:start}
+.plan li::before{content:"→ "}
+.mag{display:inline-block;border:0;background:var(--ink);color:var(--bone);padding:1rem 1.4rem;border-radius:99px;font-weight:700;text-align:center}
+.plan:not(.hot) .mag{background:var(--bone);color:var(--ink)}
+
+footer{padding:6rem 3vw 2rem;border-top:1px solid var(--ink-3);overflow:hidden}
+.fbig{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:clamp(4rem,19vw,20rem);line-height:.78;text-transform:uppercase;letter-spacing:-.02em}
+.frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2rem;color:var(--grey);font-size:.85rem}
+
+/* coach */
+.coach{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60}
+.coach-btn{display:flex;align-items:center;gap:.7rem;border:0;background:var(--lime);color:var(--ink);padding:.6rem 1.2rem .6rem .6rem;border-radius:99px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.coach-btn .wave{width:38px;height:38px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:3px}
+.coach-btn .wave i{width:3px;height:10px;background:var(--lime);border-radius:3px}
+.coach-btn.listen .wave i{animation:eq .8s ease-in-out infinite}
+.coach-btn .wave i:nth-child(2){animation-delay:.1s}.coach-btn .wave i:nth-child(3){animation-delay:.2s}.coach-btn .wave i:nth-child(4){animation-delay:.3s}
+@keyframes eq{50%{height:22px}}
+.cpanel{position:absolute;right:0;bottom:calc(100% + 12px);width:min(390px,calc(100vw - 2rem));height:min(580px,calc(100svh - 110px));background:#111;border:1px solid var(--ink-3);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);clip-path:circle(0% at 92% 100%);transition:clip-path .55s var(--ease);visibility:hidden}
+.cpanel.open{clip-path:circle(150% at 92% 100%);visibility:visible}
+.chead{display:flex;align-items:center;gap:.8rem;padding:1rem;border-bottom:1px solid var(--ink-3)}
+.chead b{font-family:"Roboto Flex";font-variation-settings:"wdth" 151,"wght" 900;font-size:1.3rem;text-transform:uppercase;display:block;line-height:1}
+.chead small{color:var(--grey);font-size:.75rem}
+.chead .x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink-3);background:none}
+.voicebar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem 1rem;border-bottom:1px solid var(--ink-3);font-size:.78rem;color:var(--grey)}
+.vbtn{border:1px solid var(--lime);background:none;color:var(--lime);padding:.45rem .8rem;border-radius:99px;font-family:"Space Mono";font-size:.68rem;text-transform:uppercase;white-space:nowrap}
+.vbtn.on{background:var(--lime);color:var(--ink)}
+.vbtn:disabled{opacity:.4}
+.cmsgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.m{max-width:88%;padding:.7rem .9rem;border-radius:16px;font-size:.88rem;line-height:1.5;white-space:pre-line}
+.m.b{background:var(--ink-3);border-top-left-radius:4px}
+.m.u{align-self:flex-end;background:var(--lime);color:var(--ink);border-top-right-radius:4px}
+.m a{color:var(--lime);text-decoration:underline;display:inline-block;margin-top:.3rem}
+.qk{display:flex;flex-wrap:wrap;gap:.4rem}.qk button{border:1px solid var(--ink-3);background:none;border-radius:99px;padding:.4rem .75rem;font-size:.76rem}.qk button:hover{border-color:var(--lime);color:var(--lime)}
+.ccomp{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid var(--ink-3)}
+.ccomp input{flex:1;min-width:0;background:var(--ink);border:1px solid var(--ink-3);color:var(--bone);border-radius:99px;padding:.75rem 1rem;font:inherit;font-size:.88rem;outline:none}
+.ccomp input:focus{border-color:var(--lime)}
+.ccomp button{width:44px;height:44px;border-radius:50%;border:0;background:var(--lime);color:var(--ink);font-weight:700}
+.cfine{font-size:.66rem;color:var(--grey);padding:0 1rem .7rem}
+
+@media(max-width:900px){
+  header nav{display:none}.coach-dot{display:none!important}
+  .hero-meta{grid-template-columns:1fr 1fr}
+  .pcard{grid-template-columns:1fr;height:auto;min-height:0;top:4.5rem}.pcard .im{height:240px;order:-1}.pcard .tx{padding:1.8rem}
+  .busy,.plates,.quiz{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .pct{grid-template-columns:repeat(3,1fr)}
+  .coach-btn .lbl{display:none}.coach-btn{padding:.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <svg viewBox="0 0 560 120"><path id="ecg" d="M0 60 H170 L190 60 L205 20 L222 104 L240 8 L258 84 L272 60 H360 L372 48 L384 60 H560"/></svg>
+  <div class="bpm"><span id="bpm">60</span> BPM</div>
+  <div class="mono">Warming up</div>
+</div>
+
+<header>
+  <a class="logo" href="#top">PULSE/YARD</a>
+  <nav class="mono"><a href="#programs" class="scr" data-scr>Programs</a><a href="#busy" class="scr" data-scr>Quiet times</a><a href="#tools" class="scr" data-scr>Plate maths</a><a href="#timetable" class="scr" data-scr>Classes</a><a href="#join" class="scr" data-scr>Join</a></nav>
+  <span class="mono coach-dot" id="coachDot"><i></i><span id="coachDotTxt">Coach off</span></span>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0" id="hero">
+  <div class="ph" id="heroPh"><img decoding="async" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=2000&q=80" alt="An athlete training in black and white"></div>
+  <div class="grain"></div>
+  <div class="hero-in">
+    <div class="mono" style="margin-bottom:1.2rem">[ Braamfontein warehouse · Est. 2019 · Move your cursor over the letters ]</div>
+    <h1 id="press" aria-label="Pulse Yard">PULSEYARD</h1>
+    <div class="hero-meta">
+      <div class="counter"><span class="mono" style="color:var(--grey)">Training right now</span><b id="liveCount">0</b></div>
+      <div><span class="mono" style="color:var(--grey)">Hours</span><b>05:00 – 21:00, Mon–Sat</b></div>
+      <div><span class="mono" style="color:var(--grey)">Coaching</span><b>Max 10 per class</b></div>
+      <div><span class="mono" style="color:var(--grey)">First week</span><b class="lime">Free. No card.</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="vel" aria-hidden="true">
+  <div class="vel-row" data-dir="1"></div>
+  <div class="vel-row out" data-dir="-1"></div>
+</div>
+
+<section id="programs">
+  <div class="sh"><h2>Three ways<br><span class="o">to train</span></h2><p class="lead">Each program runs in eight-week blocks. A coach writes your numbers, watches your lifts and tells you when to go heavier.</p></div>
+  <div class="stack">
+    <article class="pcard"><div class="tx"><div><span class="mono">01 / Strength</span><div class="nm">Barbell<br>Club</div></div>
+      <div><p>Squat, bench, deadlift, press. You test your maxes in week one and again in week eight.</p><ul><li>Sessions a week<b>3</b></li><li>Session length<b>60 min</b></li><li>Level<b>All levels</b></li></ul></div></div>
+      <div class="im"><img decoding="async" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80" alt="An athlete about to lift a barbell"></div></article>
+    <article class="pcard"><div class="tx"><div><span class="mono">02 / Conditioning</span><div class="nm">Engine</div></div>
+      <div><p>Rowers, assault bikes, sleds and sandbags. Forty-five minutes of fitness you'll notice on the stairs.</p><ul><li>Sessions a week<b>2–4</b></li><li>Session length<b>45 min</b></li><li>Level<b>Beginner friendly</b></li></ul></div></div>
+      <div class="im"><img decoding="async" src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&w=1200&q=80" alt="An athlete training with battle ropes"></div></article>
+    <article class="pcard"><div class="tx"><div><span class="mono">03 / Mobility</span><div class="nm">Restore</div></div>
+      <div><p>Hips, shoulders, breathing, patience. Made for desk-bound bodies and anyone who lifts heavy.</p><ul><li>Sessions a week<b>1–2</b></li><li>Session length<b>50 min</b></li><li>Level<b>Everyone</b></li></ul></div></div>
+      <div class="im"><img decoding="async" src="https://images.unsplash.com/photo-1722925541142-5db2668ca492?auto=format&fit=crop&w=1200&q=80" alt="A woman lifting a barbell in a gym"></div></article>
+  </div>
+</section>
+
+<section id="busy" class="busy">
+  <div>
+    <h2>Find a<br><span class="o">quiet</span> hour</h2>
+    <p class="lead" style="margin:1.4rem 0">How busy the floor usually is, hour by hour. Tap a bar for details.</p>
+    <div class="tabs" id="dayTabs"></div>
+    <p class="verdict" id="verdict"></p>
+  </div>
+  <div>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+    <div class="hours" id="hours"></div>
+  </div>
+</section>
+
+<section id="tools" class="plates">
+  <div>
+    <span class="mono lime">[ Plate maths ]</span>
+    <h2 style="margin:1rem 0 1.6rem;font-size:clamp(2.6rem,5vw,4.5rem)">Load the<br>bar right</h2>
+    <div class="kg"><span id="kgOut">100</span><small> KG</small></div>
+    <input type="range" id="kg" min="20" max="250" step="2.5" value="100" aria-label="Target weight">
+    <p class="mono" style="color:var(--grey)" id="perSide"></p>
+    <div class="orm">
+      <label>Weight lifted (kg)<input type="number" id="ormW" value="80" min="1"></label>
+      <label>Reps done<input type="number" id="ormR" value="5" min="1" max="12"></label>
+    </div>
+    <p style="margin-top:1rem">Estimated 1-rep max: <b class="lime" id="ormOut"></b> <span class="mono" style="color:var(--grey)">(Epley)</span></p>
+    <div class="pct" id="pct"></div>
+  </div>
+  <div>
+    <div class="bar-viz"><div class="shaft"></div><div class="sleeve l"></div><div class="sleeve r"></div><div class="side l" id="sideL"></div><div class="side r" id="sideR"></div></div>
+    <div class="legendp" id="legendp"></div>
+    <p class="lead" style="margin-top:2rem">Olympic bar of 20 kg, competition plate colours. Tap a percentage on the left to load that working weight.</p>
+  </div>
+</section>
+
+<section class="quiz">
+  <div><h2>Not sure<br><span class="o">where</span><br>to start?</h2><p class="lead" style="margin-top:1.4rem">Answer three questions and we'll match you to a program and a membership.</p></div>
+  <div class="qbox" id="qbox"></div>
+</section>
+
+<section id="timetable">
+  <div class="sh"><h2>This week's<br><span class="o">classes</span></h2><div class="tabs" id="ttDays"></div></div>
+  <div class="tabs" id="ttType"></div>
+  <div class="tt" id="tt"></div>
+</section>
+
+<section id="join">
+  <div class="sh"><h2>Pick a<br><span class="o">plan</span></h2>
+    <div class="billing" id="billing"><span class="knob" id="knob"></span><button class="on" data-b="m">Monthly</button><button data-b="y">Yearly −15%</button></div></div>
+  <div class="plans">
+    <div class="plan"><span class="mono">Twice a week</span><div class="pr"><span data-m="850">R850</span><small> / mo</small></div><ul><li>8 classes a month</li><li>Open gym on weekends</li><li>Pause any month</li></ul><a class="mag" href="#">Join</a></div>
+    <div class="plan hot"><span class="mono">Unlimited · most popular</span><div class="pr"><span data-m="1250">R1 250</span><small> / mo</small></div><ul><li>Every class, every day</li><li>Open gym 05:00 – 21:00</li><li>Strength test every quarter</li><li>First week free</li></ul><a class="mag" href="#">Start free week</a></div>
+    <div class="plan"><span class="mono">Drop-in</span><div class="pr"><span>R150</span><small> / class</small></div><ul><li>Any coached class</li><li>No contract</li><li>Towel included</li></ul><a class="mag" href="#timetable">Book a class</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fbig">Lift<span class="lime">.</span> Move<span class="lime">.</span></div>
+  <div class="frow"><span>Pulse Yard · De Korte Street, Braamfontein, Johannesburg</span><span>Sample project: a fictional gym designed as a portfolio sample. <a href="../index.html#work" style="text-decoration:underline;text-underline-offset:.2em">Back to Stackcraft Development</a></span></div>
+</footer>
+
+<div class="coach">
+  <section class="cpanel" id="cpanel" role="dialog" aria-label="Coach Pulse" aria-hidden="true">
+    <div class="chead"><div class="coach-btn" style="padding:0;box-shadow:none;background:none"><span class="wave"><i></i><i></i><i></i><i></i></span></div><div><b>Coach Pulse</b><small>Classes, plates, quiet times</small></div><button class="x" id="cclose" aria-label="Close">×</button></div>
+    <div class="voicebar"><span id="vstate">Voice is off. Turn it on and say "Hey Coach".</span><button class="vbtn" id="vbtn" aria-pressed="false">Enable voice</button></div>
+    <div class="cmsgs" id="cmsgs" data-lenis-prevent aria-live="polite"></div>
+    <p class="cfine">Scripted assistant that answers only from this page. Voice uses your browser's speech recognition, so your speech may be processed by the browser's provider.</p>
+    <form class="ccomp" id="ccomp"><input id="cin" placeholder="Try: plates for 140 kg" autocomplete="off" aria-label="Message"><button aria-label="Send">↑</button></form>
+  </section>
+  <button class="coach-btn" id="cbtn" aria-expanded="false"><span class="wave"><i></i><i></i><i></i><i></i></span><span class="lbl" id="cbtnLbl">Coach Pulse</span></button>
+</div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R = n => 'R' + Math.round(n).toLocaleString('en-ZA');
+
+let lenis = null;
+if (!reduce) { lenis = new Lenis({ lerp: .1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+const goTo = sel => { const t = $(sel); if (!t) return; lenis ? lenis.scrollTo(t, { offset: -40, duration: 1.4 }) : t.scrollIntoView({ behavior: 'smooth' }); };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) { e.preventDefault(); goTo(a.getAttribute('href')); } });
+
+/* ---------- scramble nav ---------- */
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*/<>';
+$$('[data-scr]').forEach(el => { const orig = el.textContent; el.addEventListener('mouseenter', () => { let f = 0; const id = setInterval(() => {
+  el.textContent = orig.split('').map((c, i) => i < f / 2 ? orig[i] : GLYPHS[Math.random() * GLYPHS.length | 0]).join(''); if (++f > orig.length * 2) { clearInterval(id); el.textContent = orig; } }, 28); }); });
+
+const onScreen = (el, cb) => { if (!el) return; new IntersectionObserver(([e]) => cb(e.isIntersecting), { rootMargin: '100px' }).observe(el); };
+/* ---------- text pressure hero (adapted from React Bits TextPressure) ---------- */
+(function pressure() {
+  const h = $('#press'); h.innerHTML = h.textContent.split('').map(c => `<span>${c}</span>`).join('');
+  const spans = $$('#press span'); const m = { x: innerWidth / 2, y: innerHeight * .7 }, c = { ...m };
+  // same effect; it now measures every letter first and then restyles them (no layout thrash), skips frames where
+  // nothing moved, and stops while the hero is off screen
+  let dirty = true, vis = true, lastSY = scrollY;
+  addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY; dirty = true; });
+  addEventListener('resize', () => dirty = true);
+  onScreen(h, v => { vis = v; if (v) dirty = true; });
+  const prev = spans.map(() => '');
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (!vis) return;
+    if (scrollY !== lastSY) { lastSY = scrollY; dirty = true; }
+    const moving = Math.abs(m.x - c.x) > .3 || Math.abs(m.y - c.y) > .3;
+    if (!moving && !dirty) return;
+    dirty = false;
+    c.x += (m.x - c.x) / 12; c.y += (m.y - c.y) / 12;
+    const maxD = h.getBoundingClientRect().width / 2;
+    const rs = spans.map(s => s.getBoundingClientRect());
+    spans.forEach((s, i) => { const r = rs[i], d = Math.hypot(c.x - (r.left + r.width / 2), c.y - (r.top + r.height / 2));
+      const k = Math.max(0, 1 - d / maxD), wdth = 25 + k * 126, wght = 200 + k * 800;
+      const fv = `"wdth" ${wdth.toFixed(0)},"wght" ${wght.toFixed(0)}`, col = k > .75 ? 'var(--lime)' : '';
+      if (prev[i] !== fv + col) { prev[i] = fv + col; s.style.fontVariationSettings = fv; s.style.color = col; } });
+  })();
+})();
+
+/* ---------- velocity marquee (adapted from React Bits ScrollVelocity) ---------- */
+const words = ['Barbell club', 'Engine', 'Restore', 'Open gym', 'Coached', 'No mirrors'];
+$$('.vel-row').forEach(r => { const chunk = words.map(w => `<span>${w}</span><span class="star">✦</span>`).join(''); r.innerHTML = chunk.repeat(4); });
+let vx = [0, 0], vel = 0;
+// row widths are measured once (and on resize) instead of every frame, and the rows only move while on screen
+const velRows = $$('.vel-row'); let halves = velRows.map(r => r.scrollWidth / 2), velVis = true;
+addEventListener('resize', () => halves = velRows.map(r => r.scrollWidth / 2));
+document.fonts && document.fonts.ready.then(() => halves = velRows.map(r => r.scrollWidth / 2));
+onScreen(velRows[0] && velRows[0].parentElement, v => velVis = v);
+gsap.ticker.add(() => {
+  if (!velVis) return;
+  const v = lenis ? lenis.velocity : 0; vel += (v - vel) * .1;
+  velRows.forEach((r, i) => { const dir = +r.dataset.dir, half = halves[i];
+    vx[i] += dir * (1.2 + Math.abs(vel) * .5) * (vel < -.1 ? -1 : 1);
+    const x = ((vx[i] % half) + half) % half; r.style.transform = `translateX(${-x}px) skewX(${gsap.utils.clamp(-12, 12, -vel * .6)}deg)`; });
+});
+
+/* ---------- live count ---------- */
+const now = new Date(), hourNow = now.getHours(), dayNow = (now.getDay() + 6) % 7; // 0 = Monday
+const busyData = (d, h) => { if (d === 6 || h < 5 || h > 20) return 0; const am = Math.exp(-((h - 6.5) ** 2) / 1.6) * 85, pm = Math.exp(-((h - 17.8) ** 2) / 2.2) * 95, lunch = Math.exp(-((h - 12.5) ** 2) / 1) * 40;
+  return Math.round(Math.min(100, (d === 5 ? 0.6 : 1) * (am + pm + lunch) + 8 + ((d * 7 + h * 3) % 9))); };
+const liveTarget = Math.round(busyData(dayNow, hourNow) * .42);
+ScrollTrigger.create({ trigger: '#hero', start: 'top 80%', once: true, onEnter: () => gsap.to({ v: 0 }, { v: liveTarget, duration: 2.2, ease: 'power3.out', onUpdate() { $('#liveCount').textContent = Math.round(this.targets()[0].v) } }) });
+
+/* ---------- busyness chart ---------- */
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], HRS = [...Array(16)].map((_, i) => i + 5);
+let bDay = dayNow;
+DAYS.forEach((d, i) => { const b = document.createElement('button'); b.className = 'tab'; b.textContent = d; b.onclick = () => { bDay = i; drawChart(); }; $('#dayTabs').appendChild(b); });
+$('#hours').innerHTML = HRS.map(h => `<span>${h % 3 === 2 ? String(h).padStart(2, '0') : ''}</span>`).join('');
+function label(v) { return v === 0 ? 'Closed' : v < 30 ? 'Quiet' : v < 60 ? 'Steady' : v < 85 ? 'Busy' : 'Packed'; }
+function drawChart() {
+  $$('#dayTabs .tab').forEach((b, i) => b.classList.toggle('on', i === bDay));
+  const vals = HRS.map(h => busyData(bDay, h));
+  $$('#chart .bar').forEach(b => b.remove());
+  HRS.forEach((h, i) => { const b = document.createElement('div'); b.className = 'bar' + (bDay === dayNow && h === hourNow ? ' now' : ''); b.dataset.h = h; b.dataset.v = vals[i];
+    $('#chart').appendChild(b); gsap.fromTo(b, { height: 4 }, { height: Math.max(4, vals[i] * 2.7), duration: .8, delay: i * .02, ease: 'expo.out' }); });
+  if (vals.every(v => v === 0)) { $('#verdict').innerHTML = `${DAYS[bDay]}: we're closed. Rest day.`; return; }
+  const open = HRS.map((h, i) => ({ h, v: vals[i] })).filter(o => o.v > 0), q = open.reduce((a, b) => b.v < a.v ? b : a), p = open.reduce((a, b) => b.v > a.v ? b : a);
+  $('#verdict').innerHTML = `${DAYS[bDay]}: quietest at <span class="lime">${String(q.h).padStart(2, '0')}:00</span>, busiest at ${String(p.h).padStart(2, '0')}:00.`;
+}
+const tip = $('#tip');
+$('#chart').addEventListener('pointermove', e => { const b = e.target.closest('.bar'); if (!b) { tip.style.opacity = 0; return; }
+  const r = b.getBoundingClientRect(), cr = $('#chart').getBoundingClientRect();
+  tip.textContent = `${String(b.dataset.h).padStart(2, '0')}:00 · ${label(+b.dataset.v)} (${b.dataset.v}%)`; tip.style.left = (r.left - cr.left + r.width / 2) + 'px'; tip.style.top = (r.top - cr.top) + 'px'; tip.style.opacity = 1; });
+$('#chart').addEventListener('pointerleave', () => tip.style.opacity = 0);
+drawChart();
+
+/* ---------- plate loader ---------- */
+const PLATES = [[25, '#e8322b', 88], [20, '#2a5bd7', 88], [15, '#f2c014', 80], [10, '#2f9e44', 70], [5, '#f1f1f1', 52], [2.5, '#d22', 40], [1.25, '#bbb', 34]];
+$('#legendp').innerHTML = PLATES.map(p => `<span><i style="background:${p[1]}"></i>${p[0]} kg</span>`).join('');
+function platesFor(kg) { let side = Math.max(0, (kg - 20) / 2); const out = []; for (const p of PLATES) while (side >= p[0] - 1e-9) { out.push(p); side -= p[0]; } return { out, left: side }; }
+function loadBar(kg) {
+  kg = Math.round(kg / 2.5) * 2.5; $('#kg').value = kg; $('#kgOut').textContent = kg;
+  const { out, left } = platesFor(kg);
+  const html = out.map(p => `<div class="plate" style="background:${p[1]};height:${p[2] * 2}px"></div>`).join('') + '<div class="collar"></div>';
+  $('#sideL').innerHTML = html; $('#sideR').innerHTML = html;
+  gsap.from('.side .plate', { scaleY: 0, duration: .45, stagger: .03, ease: 'back.out(2)' });
+  $('#perSide').textContent = kg <= 20 ? 'Empty bar: 20 kg' : `Per side: ${out.map(p => p[0]).join(' + ')} kg${left > 0 ? ` (${left} kg can't be loaded)` : ''}`;
+}
+$('#kg').oninput = e => loadBar(+e.target.value);
+function orm() {
+  const w = +$('#ormW').value, r = Math.min(12, Math.max(1, +$('#ormR').value)); const max = r === 1 ? w : w * (1 + r / 30);
+  $('#ormOut').textContent = max ? Math.round(max) + ' kg' : '–';
+  $('#pct').innerHTML = [60, 70, 80, 85, 90].map(p => `<button data-kg="${max * p / 100}"><b>${Math.round(max * p / 100 / 2.5) * 2.5}</b><small>${p}%</small></button>`).join('');
+  return max;
+}
+$('#ormW').oninput = orm; $('#ormR').oninput = orm; $('#pct').onclick = e => { const b = e.target.closest('button'); if (b) loadBar(+b.dataset.kg); };
+orm(); loadBar(100);
+
+/* ---------- quiz ---------- */
+const Q = [
+  { q: 'What do you want most?', o: [['Get properly strong', 's'], ['Get fit and lose fat', 'c'], ['Stop hurting, move better', 'm']] },
+  { q: 'How often can you come?', o: [['Twice a week', 2], ['Three or four times', 4], ['Most days', 6]] },
+  { q: 'Have you lifted a barbell before?', o: [['Never', 0], ['A bit', 1], ['Yes, regularly', 2]] }
+];
+let qi = 0, ans = [];
+function drawQuiz() {
+  const box = $('#qbox');
+  if (qi < Q.length) {
+    box.innerHTML = `<div class="qprog">${Q.map((_, i) => `<i class="${i <= qi ? 'on' : ''}"></i>`).join('')}</div><p class="mono" style="color:var(--grey);margin-bottom:.6rem">Question ${qi + 1} of ${Q.length}</p>
+      <p class="qq">${Q[qi].q}</p><div class="opts">${Q[qi].o.map((o, i) => `<button class="opt" data-i="${i}">${o[0]}<span>0${i + 1}</span></button>`).join('')}</div>`;
+  } else {
+    const prog = { s: ['Barbell Club', 'Three coached strength sessions a week, eight-week blocks.'], c: ['Engine', 'Conditioning circuits that are kind to beginners and hard on everyone.'], m: ['Restore', 'Mobility and breathing work, plus light strength once you feel ready.'] }[ans[0]];
+    const plan = ans[1] <= 2 ? 'Twice a week, R850 / mo' : 'Unlimited, R1 250 / mo';
+    const extra = ans[2] === 0 && ans[0] === 's' ? ' Start with two technique sessions before your first block.' : '';
+    box.innerHTML = `<div class="result"><p class="mono" style="color:var(--grey)">Your match</p><h3>${prog[0]}</h3><p style="margin:1rem 0;font-size:1.1rem">${prog[1]}${extra}</p>
+      <p class="mono">Suggested plan → <span class="lime">${plan}</span></p><div style="display:flex;gap:.6rem;margin-top:2rem;flex-wrap:wrap"><a class="mag" style="background:var(--lime);color:var(--ink)" href="#timetable">See ${prog[0]} classes</a><button class="mag" style="background:none;border:1px solid var(--ink-3)" id="redo">Start again</button></div></div>`;
+    $('#redo').onclick = () => { qi = 0; ans = []; drawQuiz(); };
+    ttType = { s: 'strength', c: 'cardio', m: 'mobility' }[ans[0]]; drawTT();
+  }
+  gsap.from('#qbox > *', { y: 30, opacity: 0, stagger: .06, duration: .5, ease: 'power3.out' });
+}
+$('#qbox').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; ans.push(Q[qi].o[+b.dataset.i][1]); qi++; drawQuiz(); });
+drawQuiz();
+
+/* ---------- timetable ---------- */
+const CL = [
+  [0, '05:30', 'Barbell Club', 'strength', 'Thabo', 7], [0, '18:00', 'Engine', 'cardio', 'Naledi', 2], [0, '19:00', 'Restore', 'mobility', 'Lerato', 4],
+  [1, '06:00', 'Restore', 'mobility', 'Lerato', 3], [1, '17:30', 'Barbell Club', 'strength', 'Thabo', 9], [1, '18:30', 'Engine', 'cardio', 'Sipho', 6],
+  [2, '05:30', 'Engine', 'cardio', 'Naledi', 5], [2, '12:15', 'Engine', 'cardio', 'Sipho', 1], [2, '19:00', 'Restore', 'mobility', 'Lerato', 2],
+  [3, '06:00', 'Barbell Club', 'strength', 'Thabo', 4], [3, '18:00', 'Engine', 'cardio', 'Naledi', 10], [4, '06:00', 'Engine', 'cardio', 'Sipho', 3],
+  [4, '17:00', 'Restore', 'mobility', 'Lerato', 5], [5, '08:00', 'Barbell Club', 'strength', 'Thabo', 8], [5, '09:30', 'Engine', 'cardio', 'Naledi', 6]
+].map(([d, t, n, k, c, taken]) => ({ d, t, n, k, c, taken, cap: 10, mine: false, wait: false }));
+let ttDay = Math.min(dayNow, 5), ttType = 'all';
+['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((d, i) => { const b = document.createElement('button'); b.className = 'tab'; b.textContent = d; b.onclick = () => { ttDay = i; drawTT(true); }; $('#ttDays').appendChild(b); });
+[['all', 'All'], ['strength', 'Strength'], ['cardio', 'Conditioning'], ['mobility', 'Mobility']].forEach(([k, v]) => { const b = document.createElement('button'); b.className = 'tab'; b.dataset.k = k; b.textContent = v; b.onclick = () => { ttType = k; drawTT(true); }; $('#ttType').appendChild(b); });
+function drawTT(anim) {
+  $$('#ttDays .tab').forEach((b, i) => b.classList.toggle('on', i === ttDay)); $$('#ttType .tab').forEach(b => b.classList.toggle('on', b.dataset.k === ttType));
+  const list = CL.map((c, i) => ({ ...c, i })).filter(c => c.d === ttDay && (ttType === 'all' || c.k === ttType));
+  $('#tt').innerHTML = list.length ? list.map(c => { const left = c.cap - c.taken, cls = { strength: 't-s', cardio: 't-c', mobility: 't-m' }[c.k];
+    return `<article class="cls"><div class="top"><span class="time">${c.t}</span><span class="tag ${cls}">${c.n}</span></div>
+      <div class="cap"><i style="width:${c.taken / c.cap * 100}%"></i></div>
+      <div class="row"><span>Coach ${c.c}</span><span>${left > 0 ? left + ' of 10 spots left' : 'Full'}</span></div>
+      <button class="bk ${c.mine ? 'done' : c.wait ? 'wait' : ''}" data-i="${c.i}">${c.mine ? 'Booked ✓ (tap to cancel)' : c.wait ? 'On waitlist ✓' : left > 0 ? 'Book spot' : 'Join waitlist'}</button></article>`; }).join('')
+    : '<p class="lead">No classes of that type on this day. Try another day.</p>';
+  if (anim) gsap.from('.cls', { y: 30, opacity: 0, stagger: .05, duration: .5, ease: 'power3.out' });
+}
+$('#tt').onclick = e => { const b = e.target.closest('.bk'); if (!b) return; const c = CL[+b.dataset.i];
+  if (c.mine) { c.mine = false; c.taken--; } else if (c.wait) c.wait = false; else if (c.taken < c.cap) { c.mine = true; c.taken++; } else c.wait = true; drawTT(); };
+drawTT();
+
+/* ---------- billing toggle ---------- */
+let yearly = false;
+function billing() {
+  $$('#billing button').forEach(b => b.classList.toggle('on', (b.dataset.b === 'y') === yearly));
+  const on = $('#billing button.on'); $('#knob').style.width = on.offsetWidth + 'px'; $('#knob').style.transform = `translateX(${on.offsetLeft - 4}px)`;
+  $$('[data-m]').forEach(s => { const base = +s.dataset.m, target = yearly ? base * .85 : base; gsap.to({ v: parseFloat(s.textContent.replace(/[^\d]/g, '')) }, { v: target, duration: .6, ease: 'power2.out', onUpdate() { s.textContent = R(this.targets()[0].v) } }); });
+}
+$('#billing').onclick = e => { const b = e.target.closest('button'); if (!b) return; yearly = b.dataset.b === 'y'; billing(); };
+addEventListener('load', billing); addEventListener('resize', billing);
+
+/* ---------- magnetic buttons (adapted from React Bits Magnet) ---------- */
+$$('.mag, .coach-btn').forEach(el => { const xt = gsap.quickTo(el, 'x', { duration: .5, ease: 'elastic.out(1,.4)' }), yt = gsap.quickTo(el, 'y', { duration: .5, ease: 'elastic.out(1,.4)' });
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); xt((e.clientX - r.left - r.width / 2) * .3); yt((e.clientY - r.top - r.height / 2) * .3); });
+  el.addEventListener('pointerleave', () => { xt(0); yt(0); }); });
+
+/* ---------- Coach Pulse: chat + "Hey Coach" voice ---------- */
+const panel = $('#cpanel'), cm = $('#cmsgs');
+function openC(v) { panel.classList.toggle('open', v); panel.setAttribute('aria-hidden', !v); $('#cbtn').setAttribute('aria-expanded', v); if (v) setTimeout(() => $('#cin').focus(), 250); }
+$('#cbtn').onclick = () => openC(!panel.classList.contains('open')); $('#cclose').onclick = () => openC(false);
+addEventListener('keydown', e => { if (e.key === 'Escape') openC(false); });
+function say(t, who, link) { const d = document.createElement('div'); d.className = 'm ' + who; d.textContent = t;
+  if (link) { const a = document.createElement('a'); a.href = link.href; a.textContent = link.label + ' →'; a.onclick = () => openC(false); d.append(document.createElement('br'), a); }
+  cm.appendChild(d); cm.scrollTop = cm.scrollHeight; gsap.from(d, { y: 10, opacity: 0, duration: .3 }); }
+function quick(list) { const r = document.createElement('div'); r.className = 'qk'; list.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => send(t); r.appendChild(b); }); cm.appendChild(r); cm.scrollTop = cm.scrollHeight; }
+const FULLDAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+function reply(raw) {
+  const q = raw.toLowerCase(); const n = parseFloat((q.match(/(\d+(?:[.,]\d+)?)/) || [])[1]?.replace(',', '.'));
+  let d = FULLDAYS.findIndex(x => q.includes(x)); if (q.includes('today')) d = dayNow; if (q.includes('tomorrow')) d = (dayNow + 1) % 7;
+  if (/plate|load|bar/.test(q) && n) { loadBar(n); const { out } = platesFor(n); return { t: n <= 20 ? 'That\'s just the empty bar: 20 kg.' : `For ${Math.round(n / 2.5) * 2.5} kg, put ${out.map(p => p[0]).join(' + ')} kg on each side. I've loaded it on the plate maths bar.`, l: { href: '#tools', label: 'See the bar' } }; }
+  if (/(1rm|one rep|max)/.test(q) && n) { const reps = parseInt((q.match(/(\d+)\s*(reps?|x|times)/) || [])[1]) || 1; const w = parseFloat(q.match(/(\d+(?:\.\d+)?)\s*(kg|kilo)/)?.[1] || n);
+    $('#ormW').value = w; $('#ormR').value = reps; const m = orm(); return { t: `${w} kg for ${reps} rep${reps > 1 ? 's' : ''} works out to an estimated max of about ${Math.round(m)} kg. Your 80% working weight is ${Math.round(m * .8 / 2.5) * 2.5} kg.`, l: { href: '#tools', label: 'Open plate maths' } }; }
+  if (/quiet|busy|empty|crowd|packed/.test(q)) { const dd = d >= 0 ? d : dayNow; bDay = dd; drawChart(); if (dd === 6) return { t: 'We\'re closed on Sundays.' };
+    const open = HRS.map(h => ({ h, v: busyData(dd, h) })).filter(o => o.v > 0), lo = open.reduce((a, b) => b.v < a.v ? b : a);
+    return { t: `On ${DAYS[dd]} the quietest hour is ${String(lo.h).padStart(2, '0')}:00. The rush is 17:00–19:00 on weekdays.`, l: { href: '#busy', label: 'See the chart' } }; }
+  if (/book|class|timetable|schedule|session/.test(q)) { const dd = d >= 0 ? d : Math.min(dayNow, 5); if (dd === 6) return { t: 'No classes on Sunday. Saturday has Barbell Club at 08:00 and Engine at 09:30.', f: ['Classes on Saturday'] };
+    const type = /strength|barbell/.test(q) ? 'strength' : /engine|cardio|condition/.test(q) ? 'cardio' : /restore|mobility|stretch/.test(q) ? 'mobility' : 'all';
+    ttDay = dd; ttType = type; drawTT(true); const list = CL.filter(c => c.d === dd && (type === 'all' || c.k === type));
+    if (/book/.test(q) && list.length) { const c = list.find(c => c.taken < c.cap && !c.mine); if (c) { c.mine = true; c.taken++; drawTT(); return { t: `Booked: ${c.n} at ${c.t} on ${DAYS[dd]} with Coach ${c.c}. (Demo: nothing was sent.)`, l: { href: '#timetable', label: 'See your booking' } }; } }
+    return { t: list.length ? `${DAYS[dd]}:\n${list.map(c => `• ${c.t} ${c.n} with ${c.c}, ${c.cap - c.taken} spots`).join('\n')}` : `Nothing of that type on ${DAYS[dd]}.`, l: { href: '#timetable', label: 'Open timetable' }, f: ['Book the first one'] }; }
+  if (/first one/.test(q)) return reply('book ' + FULLDAYS[ttDay]);
+  if (/price|cost|member|plan|join|how much/.test(q)) return { t: 'Unlimited is R1 250 a month, twice a week is R850, and a drop-in class is R150. Paying yearly saves 15%. Your first week is free, and we don\'t ask for a card.', l: { href: '#join', label: 'See plans' } };
+  if (/beginner|start|new|never/.test(q)) return { t: 'Start with Engine or Restore. If you want to lift, Barbell Club begins with two technique sessions. The three-question quiz will match you to a program.', l: { href: '#programs', label: 'Programs' } };
+  if (/where|address|park|location/.test(q)) return { t: 'We\'re on De Korte Street in Braamfontein, two minutes from the Rea Vaya station. There\'s secure parking behind the building, free for members.' };
+  if (/hour|open|close/.test(q)) return { t: 'Open 05:00 to 21:00, Monday to Saturday. Closed Sunday.' };
+  if (/hi|hello|hey|howzit|yo/.test(q)) return { t: 'Ready when you are. Ask me about classes, quiet times, plate loading or your max.', f: ['Plates for 140 kg', 'When is it quiet on Wednesday?', 'Book Engine tomorrow'] };
+  return { t: 'I can help with classes, quiet times, plate loading, estimating your max, and membership. Try "plates for 120 kg".', f: ['Classes today', 'How much is membership?'] };
+}
+function send(text, voice) { text = text.trim(); if (!text) return; say(text, 'u'); $('#cin').value = '';
+  const ty = document.createElement('div'); ty.className = 'm b'; ty.textContent = '…'; cm.appendChild(ty);
+  setTimeout(() => { ty.remove(); const a = reply(text); say(a.t, 'b', a.l); if (a.f) quick(a.f); if (voice) speak(a.t); }, 500); }
+$('#ccomp').onsubmit = e => { e.preventDefault(); send($('#cin').value); };
+say('Coach Pulse here. Ask about classes, quiet hours, plates or your 1-rep max. Turn on voice and you can just say "Hey Coach".', 'b');
+quick(['Plates for 140 kg', 'When is it quiet today?', '100 kg for 5 reps max', 'Book Engine tomorrow']);
+
+// voice, following the same wake-word pattern as the JengaOI example
+const RecAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, vOn = false, waiting = false, speaking = false, active = false;
+function vUI(msg) { $('#vstate').textContent = msg; $('#vbtn').textContent = vOn ? 'Turn voice off' : 'Enable voice'; $('#vbtn').classList.toggle('on', vOn); $('#vbtn').setAttribute('aria-pressed', vOn);
+  $('#coachDot').classList.toggle('on', vOn); $('#coachDotTxt').textContent = vOn ? 'Coach listening' : 'Coach off'; $('#cbtn').classList.toggle('listen', vOn && active && !speaking); $('#cbtnLbl').textContent = vOn ? 'Say "Hey Coach"' : 'Coach Pulse'; }
+function speak(t) { if (!window.speechSynthesis) return; speaking = true; try { rec && rec.stop() } catch (e) {} const u = new SpeechSynthesisUtterance(t.replace(/•/g, '')); u.lang = 'en-ZA'; u.rate = 1.05;
+  u.onend = u.onerror = () => { speaking = false; if (vOn) startRec(); vUI('Listening for "Hey Coach".'); }; speechSynthesis.cancel(); speechSynthesis.speak(u); vUI('Coach is talking…'); }
+function startRec() { if (!rec || !vOn || speaking || active) return; try { rec.start(); } catch (e) {} }
+function heard(text) { const w = text.trim(); if (!w) return;
+  if (waiting) { waiting = false; openC(true); send(w, true); return; }
+  const m = w.match(/\b(hey|hi|okay|ok)[\s,]+coach\b/i); if (!m) return;
+  const rest = w.slice(m.index + m[0].length).replace(/^[\s,.!?]+/, ''); openC(true);
+  if (rest) send(rest, true); else { waiting = true; vUI('I\'m listening: ask your question.'); setTimeout(() => { if (waiting) { waiting = false; vUI('Listening for "Hey Coach".'); } }, 10000); } }
+if (!RecAPI) { $('#vbtn').disabled = true; vUI('Voice isn\'t supported in this browser. Try Chrome or Edge, or type below.'); }
+$('#vbtn').onclick = () => {
+  if (vOn) { vOn = false; waiting = false; try { rec.stop() } catch (e) {} speechSynthesis?.cancel(); vUI('Voice is off.'); return; }
+  if (!rec) { rec = new RecAPI(); rec.lang = 'en-ZA'; rec.continuous = true; rec.interimResults = false;
+    rec.onstart = () => { active = true; vUI(waiting ? 'I\'m listening: ask your question.' : 'Listening for "Hey Coach".'); };
+    rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) heard(e.results[i][0].transcript); };
+    rec.onerror = e => { active = false; if (['not-allowed', 'service-not-allowed'].includes(e.error)) { vOn = false; vUI('Microphone access was blocked. Allow it in the browser and use localhost or HTTPS.'); } else if (e.error === 'language-not-supported') rec.lang = 'en-US'; };
+    rec.onend = () => { active = false; if (vOn && !speaking) setTimeout(startRec, 400); vUI(vOn ? 'Listening for "Hey Coach".' : 'Voice is off.'); }; }
+  vOn = true; vUI('Asking for microphone access…'); startRec();
+};
+
+/* ---------- intro + scroll motion ---------- */
+function intro() {
+  gsap.timeline()
+    .to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' })
+    .from('#heroPh', { scale: 1.3, duration: 1.8, ease: 'expo.out' }, '-=.6')
+    .from('#press span', { yPercent: 120, stagger: .05, duration: 1, ease: 'expo.out' }, '-=1.5')
+    .from('.hero-meta > *', { y: 20, opacity: 0, stagger: .08, duration: .6 }, '-=.8')
+    .set('#loader', { display: 'none' });
+}
+if (reduce) { $('#loader').style.display = 'none'; }
+else {
+  const path = $('#ecg'), L = path.getTotalLength(); gsap.set(path, { strokeDasharray: L, strokeDashoffset: L });
+  gsap.timeline({ onComplete: intro })
+    .to(path, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' })
+    .to({ v: 60 }, { v: 142, duration: 1.4, ease: 'power2.in', onUpdate() { $('#bpm').textContent = Math.round(this.targets()[0].v) } }, 0);
+
+  gsap.to('#heroPh', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  $$('.pcard').forEach((c, i, all) => { if (i === all.length - 1) return;
+    gsap.to(c, { scale: .9 - (all.length - i) * .01, opacity: .5, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top 6rem', scrub: true } }); });
+  $$('h2').forEach(h => gsap.from(h, { y: 80, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+  gsap.from('.fbig', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+}
+</script>
+</body>
+</html>

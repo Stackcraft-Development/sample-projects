@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en-ZA" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kloof Living · Homes in the Upper Highway, KZN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/lenis.css">
+<script>try{const t=localStorage.getItem('kloof-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+html[data-theme=light]{--bg:#f3efe7;--bg-2:#e9e3d6;--card:#fbf9f4;--fg:#1c211b;--muted:#6e6f64;--line:rgba(28,33,27,.14);--forest:#24412f;--clay:#b8653d;--glass:rgba(243,239,231,.78);--map:#dfe5d3;--map-2:#cbd5bd}
+html[data-theme=dark]{--bg:#101410;--bg-2:#171d17;--card:#1b221c;--fg:#ece8de;--muted:#9a9b8e;--line:rgba(236,232,222,.13);--forest:#9cc59f;--clay:#e08a5c;--glass:rgba(16,20,16,.78);--map:#1f2a20;--map-2:#2a382b}
+:root{--ease:cubic-bezier(.65,0,.15,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{color:var(--fg);font-family:Outfit,sans-serif;font-weight:400;overflow-x:hidden;transition:background .5s,color .5s}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--forest);color:var(--bg)}
+.serif{font-family:Gloock,serif;font-weight:400}
+.lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.lbl.b::before{content:"[ "}.lbl.b::after{content:" ]"}
+
+/* intro curtain */
+.curtain{position:fixed;inset:0;z-index:100;display:flex;pointer-events:none}
+.curtain i{flex:1;background:var(--forest)}
+.curtain-txt{position:fixed;inset:0;z-index:101;display:grid;place-items:center;color:var(--bg);font-family:Gloock;font-size:clamp(2rem,5vw,4rem);pointer-events:none}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3vw;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.logo{font-family:Gloock;font-size:1.45rem}
+.logo sup{font-family:Outfit;font-size:.55rem;letter-spacing:.1em;margin-left:.2rem}
+header nav{display:flex;gap:2rem;font-size:.92rem}
+header nav a{position:relative}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+header nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hbtns{display:flex;gap:.5rem}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:.55rem 1rem;font-size:.85rem;display:inline-flex;gap:.45rem;align-items:center;transition:border-color .3s}
+.pill:hover{border-color:var(--fg)}
+.pill b{background:var(--clay);color:#fff;border-radius:99px;padding:0 .45rem;font-size:.72rem;font-weight:600}
+
+/* scroll-expand hero */
+.xhero{height:300vh;position:relative}
+.xsticky{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.xwords{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 2vw;pointer-events:none;z-index:2}
+.xwords span{font-family:Gloock;font-size:clamp(4rem,15vw,15rem);line-height:.8;letter-spacing:-.03em}
+.xmedia{position:relative;width:22vw;height:32vw;max-height:62vh;border-radius:18px;overflow:hidden;z-index:1;will-change:width,height}
+.xmedia img{transform:scale(1.2)}
+.xmedia::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.6));opacity:var(--o,0)}
+.xcorner{position:absolute;z-index:3;font-size:.82rem;max-width:16rem;line-height:1.45}
+.xcorner.tl{top:6rem;left:3vw}.xcorner.tr{top:6rem;right:3vw;text-align:right}.xcorner.bl{bottom:2rem;left:3vw}.xcorner.br{bottom:2rem;right:3vw;text-align:right}
+.xover{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3vw 3rem;color:#fff;opacity:0;pointer-events:none}
+.xover h1{font-family:Gloock;font-weight:400;font-size:clamp(2.6rem,6vw,5.6rem);line-height:1;max-width:58rem;letter-spacing:-.02em}
+.xover h1 em{font-style:italic;color:#f2c39f}
+
+/* finder */
+section{position:relative;padding:7rem 3vw}
+h2{font-family:Gloock;font-weight:400;font-size:clamp(2.4rem,5vw,4.6rem);line-height:1;letter-spacing:-.02em}
+h2 em{color:var(--clay)}
+.finder{padding-top:5rem}
+.ask{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:.6rem .6rem .6rem 1.4rem;box-shadow:0 20px 50px rgba(0,0,0,.06);margin-top:2rem}
+.ask .spark{font-size:1.2rem;color:var(--clay)}
+.ask input{flex:1;border:0;background:none;font-size:1.15rem;outline:none;min-width:0;padding:.7rem 0}
+.ask button{border:0;background:var(--forest);color:var(--bg);border-radius:16px;padding:1rem 1.4rem;font-weight:500}
+.examples{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.examples button{border:1px dashed var(--line);background:none;border-radius:99px;padding:.4rem .9rem;font-size:.82rem;color:var(--muted)}
+.examples button:hover{border-color:var(--clay);color:var(--clay)}
+.understood{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem;min-height:2.2rem}
+.fchip{display:inline-flex;align-items:center;gap:.45rem;background:var(--forest);color:var(--bg);border-radius:99px;padding:.4rem .5rem .4rem .9rem;font-size:.85rem}
+.fchip button{border:0;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);color:inherit;font-size:.75rem}
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.filters select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.6rem .8rem;font-size:.88rem}
+.filters label{display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.55rem .8rem}
+
+/* map + list */
+.split{display:grid;grid-template-columns:.9fr 1.4fr;gap:2rem;margin-top:2.5rem;align-items:start}
+.map{position:sticky;top:5.5rem;background:var(--map);border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.map svg{width:100%;height:100%;display:block}
+.area-shape{fill:var(--map-2);stroke:var(--bg);stroke-width:3;cursor:pointer;transition:fill .3s}
+.area-shape:hover,.area-shape.on{fill:var(--forest);fill-opacity:.35}
+.area-name{font-family:Outfit;font-size:13px;letter-spacing:2px;fill:var(--fg);pointer-events:none;text-transform:uppercase}
+.pin{cursor:pointer}
+.pin rect{fill:var(--card);stroke:var(--line);transition:fill .25s}
+.pin text{font-family:Outfit;font-size:12px;font-weight:600;fill:var(--fg);pointer-events:none}
+.pin.hot rect{fill:var(--clay)}.pin.hot text{fill:#fff}
+.map-note{position:absolute;left:1rem;bottom:1rem;font-size:.75rem;color:var(--muted);background:var(--glass);padding:.4rem .7rem;border-radius:99px}
+.count{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s;cursor:pointer}
+.card:hover,.card.hot{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.1)}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden}
+.pic img{position:absolute;inset:0;transition:opacity .6s,transform 1.2s var(--ease)}
+.pic img.b{opacity:0}
+.card:hover .pic img.b{opacity:1}
+.card:hover .pic img{transform:scale(1.06)}
+.badge{position:absolute;top:.9rem;left:.9rem;background:var(--bg);padding:.3rem .75rem;border-radius:99px;font-size:.72rem;font-weight:500;z-index:2}
+.heart{position:absolute;top:.8rem;right:.8rem;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);font-size:1rem;transition:transform .3s}
+.heart.on{background:var(--clay);color:#fff}
+.heart:active{transform:scale(.85)}
+.body{padding:1.2rem 1.3rem 1.3rem}
+.price{font-family:Gloock;font-size:1.65rem}
+.body h3{font-weight:500;font-size:1rem;margin:.2rem 0}
+.specs{display:flex;gap:1rem;font-size:.85rem;color:var(--muted);margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--line);align-items:center}
+.cmp{margin-left:auto;display:inline-flex;gap:.35rem;align-items:center;font-size:.8rem;cursor:pointer}
+.cmp input{accent-color:var(--forest)}
+.none{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:2vw;visibility:hidden}
+.modal.open{visibility:visible}
+.scrim{position:absolute;inset:0;background:rgba(10,14,10,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .4s}
+.modal.open .scrim{opacity:1}
+.sheet{position:relative;width:min(1100px,100%);max-height:92vh;overflow:auto;background:var(--bg);border-radius:28px;display:grid;grid-template-columns:1.3fr 1fr;transform:translateY(40px);opacity:0;transition:.5s var(--ease)}
+.modal.open .sheet{transform:none;opacity:1}
+.gal{position:relative;min-height:520px;background:#000}
+.gal .main{position:absolute;inset:0}
+.thumbs{position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;gap:.5rem}
+.thumbs button{width:64px;height:48px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;opacity:.75}
+.thumbs button.on{border-color:#fff;opacity:1}
+.mx{position:absolute;top:1rem;right:1rem;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:var(--bg);font-size:1.2rem}
+.detail{padding:2.4rem;display:flex;flex-direction:column;gap:1.1rem}
+.feat{display:flex;flex-wrap:wrap;gap:.4rem}.feat span{border:1px solid var(--line);border-radius:99px;padding:.3rem .7rem;font-size:.8rem}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.slots button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.55rem .2rem;font-size:.8rem}
+.slots button.on{background:var(--forest);color:var(--bg);border-color:var(--forest)}
+.cta{border:0;background:var(--clay);color:#fff;border-radius:14px;padding:1rem;font-weight:500}
+.mini{font-size:.82rem;color:var(--muted)}
+
+/* compare bar */
+.cbar{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,180%);z-index:45;background:var(--fg);color:var(--bg);border-radius:20px;padding:.7rem .7rem .7rem 1.2rem;display:flex;gap:1rem;align-items:center;transition:transform .5s var(--ease);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.cbar.show{transform:translate(-50%,0)}
+.cbar button{border:0;background:var(--clay);color:#fff;border-radius:12px;padding:.7rem 1rem}
+.ctable{width:100%;border-collapse:collapse;font-size:.92rem}
+.ctable th,.ctable td{padding:.85rem 1rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctable th{font-weight:500;color:var(--muted);width:150px}
+.ctable td.best{color:var(--forest);font-weight:600}
+.ctable td.best::after{content:" ★";color:var(--clay)}
+.ctable img{height:120px;border-radius:12px}
+
+/* areas accordion */
+.areas{display:flex;gap:.8rem;height:560px;margin-top:3rem}
+.area{position:relative;flex:1;border-radius:24px;overflow:hidden;transition:flex 0.8s var(--ease);cursor:pointer;color:#fff}
+.area.on{flex:4}
+.area img{position:absolute;inset:0}
+.area::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75))}
+.area .in{position:absolute;left:1.4rem;right:1.4rem;bottom:1.4rem;z-index:2}
+.area .nm{font-family:Gloock;font-size:2rem;white-space:nowrap}
+.area .vert{position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:Gloock;font-size:1.6rem;z-index:2;transition:opacity .3s}
+.area.on .vert{opacity:0}
+.area .more{display:grid;grid-template-columns:repeat(3,auto);gap:1.5rem;margin-top:.8rem;opacity:0;transform:translateY(10px);transition:.5s .2s}
+.area.on .more{opacity:1;transform:none}
+.area:not(.on) .in{opacity:0}
+.more b{font-family:Gloock;font-size:1.5rem;display:block;font-weight:400}
+.more small{font-size:.75rem;opacity:.8}
+
+/* afford */
+.afford{display:grid;grid-template-columns:1fr 1fr;gap:4vw;background:var(--forest);color:#f3efe7;border-radius:36px;margin:0 2vw;padding:5rem 4vw}
+html[data-theme=dark] .afford{background:#1d2a1f}
+.afford h2 em{color:#f2c39f}
+.afford label{display:block;margin-bottom:1.3rem;font-size:.9rem}
+.afford label span{float:right;font-weight:600}
+.afford input[type=range]{width:100%;accent-color:#f2c39f;margin-top:.5rem}
+.donut{display:flex;gap:2rem;align-items:center;margin-top:1.4rem}
+.donut svg{width:170px;height:170px;transform:rotate(-90deg)}
+.big{font-family:Gloock;font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:#f2c39f}
+.kv{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;font-size:.9rem;margin-top:1rem}
+.kv span:nth-child(even){text-align:right;font-weight:500}
+.fine{font-size:.75rem;opacity:.65;margin-top:1rem}
+
+footer{padding:6rem 3vw 2rem;overflow:hidden}
+.fbig{font-family:Gloock;font-size:clamp(4rem,16vw,16rem);line-height:.85;letter-spacing:-.03em}
+.fbig em{color:var(--clay)}
+.frow{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1.4rem}
+
+/* assistant */
+.aw{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60}
+.abtn{display:flex;align-items:center;gap:.6rem;border:0;background:var(--clay);color:#fff;border-radius:99px;padding:.85rem 1.3rem .85rem 1rem;font-weight:500;box-shadow:0 14px 40px rgba(0,0,0,.2)}
+.apanel{position:absolute;right:0;bottom:calc(100% + 12px);width:min(400px,calc(100vw - 2rem));height:min(600px,calc(100svh - 110px));background:var(--bg);border:1px solid var(--line);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(16px);transition:.4s var(--ease)}
+.apanel.open{opacity:1;visibility:visible;transform:none}
+.ahead{padding:1.1rem 1.2rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.8rem}
+.ahead b{font-family:Gloock;font-weight:400;font-size:1.25rem;display:block;line-height:1.1}
+.ahead small{color:var(--muted);font-size:.78rem}
+.ahead .x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none}
+.amsgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.am{max-width:90%;padding:.75rem .95rem;border-radius:16px;font-size:.88rem;line-height:1.5;white-space:pre-line}
+.am.b{background:var(--card);border:1px solid var(--line);border-top-left-radius:4px}
+.am.u{align-self:flex-end;background:var(--forest);color:var(--bg);border-top-right-radius:4px}
+.am a,.am button.lk{color:var(--clay);text-decoration:underline;background:none;border:0;padding:0;font-size:inherit;margin-top:.3rem;display:inline-block}
+.mini-cards{display:grid;gap:.5rem;margin-top:.5rem}
+.mc{display:flex;gap:.7rem;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.4rem;cursor:pointer;text-align:left;width:100%}
+.mc img{width:58px;height:46px;border-radius:8px;flex:none}
+.mc b{font-family:Gloock;font-weight:400;display:block}
+.mc small{color:var(--muted);font-size:.75rem}
+.aq{display:flex;flex-wrap:wrap;gap:.4rem}.aq button{border:1px solid var(--line);background:none;border-radius:99px;padding:.4rem .75rem;font-size:.78rem}.aq button:hover{border-color:var(--clay);color:var(--clay)}
+.acomp{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid var(--line)}
+.acomp input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.75rem 1rem;outline:none;font-size:.88rem}
+.acomp input:focus{border-color:var(--clay)}
+.acomp button{width:44px;height:44px;border-radius:50%;border:0;background:var(--clay);color:#fff}
+.afine{font-size:.66rem;color:var(--muted);padding:0 1rem .7rem}
+
+@media(max-width:960px){
+  header nav{display:none}
+  .xmedia{width:56vw;height:72vw}
+  .xwords{flex-direction:column;justify-content:space-around;padding:5rem 0 3rem;align-items:center}
+  .xcorner.tl,.xcorner.tr,.xcorner.br{display:none}.logo{white-space:nowrap;font-size:1.25rem}
+  .split,.afford{grid-template-columns:1fr}
+  .map{position:relative;top:0;aspect-ratio:1}
+  .grid{grid-template-columns:1fr}
+  .sheet{grid-template-columns:1fr}.gal{min-height:320px}
+  .areas{flex-direction:column;height:auto}.area{height:120px;flex:none!important}.area.on{height:360px}
+  .abtn .t{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="curtain" id="curtain"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="curtain-txt" id="curtainTxt">Kloof Living</div>
+
+<header id="hdr">
+  <a class="logo" href="#top">Kloof Living<sup>KZN</sup></a>
+  <nav><a href="#finder">Find a home</a><a href="#areas">Areas</a><a href="#afford">Affordability</a><a href="#">Sell with us</a></nav>
+  <div class="hbtns"><button class="pill" id="themeBtn" aria-label="Switch theme"><span id="themeIco">☾</span><span id="themeTxt">Evening</span></button><button class="pill" id="savedBtn">♥ Saved <b id="savedN">0</b></button></div>
+</header>
+
+<main id="top">
+<section class="xhero" style="padding:0" id="xhero">
+  <div class="xsticky">
+    <div class="xcorner tl"><span class="lbl b">Est. 2008</span><p style="margin-top:.6rem">An independent agency in the Upper Highway: Kloof, Hillcrest, Gillitts and Forest Hills.</p></div>
+    <div class="xcorner tr"><span class="lbl b">Now listing</span><p style="margin-top:.6rem"><b id="nListings">9</b> homes, from R1.9 to R7.2 million</p></div>
+    <div class="xwords" id="xwords"><span id="wL">Kloof</span><span id="wR">Living</span></div>
+    <div class="xmedia" id="xmedia"><img decoding="async" src="https://images.unsplash.com/photo-1761158494764-bbf2a2e2a70d?auto=format&fit=crop&w=2000&q=80" alt="A modern house among green trees"></div>
+    <div class="xcorner bl"><span class="lbl b">Scroll to step inside</span></div>
+    <div class="xcorner br"><span class="lbl b">29°48′ S · 30°50′ E</span></div>
+    <div class="xover" id="xover"><span class="lbl b" style="color:#fff;margin-bottom:1rem">Upper Highway · KwaZulu-Natal</span><h1>Homes among the <em>trees</em>, twenty minutes from the sea.</h1></div>
+  </div>
+</section>
+
+<section id="finder" class="finder">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap"><h2>Describe it.<br>We'll <em>find</em> it.</h2><p class="mini" style="max-width:22rem">Type what you want in plain words. The finder turns it into filters you can see and remove.</p></div>
+  <form class="ask" id="askForm"><span class="spark">✦</span><input id="askIn" placeholder="e.g. 3 bed with a pool under R4 million in Hillcrest" aria-label="Describe your home"><button>Find homes</button></form>
+  <div class="examples" id="examples"></div>
+  <div class="understood" id="understood"></div>
+  <div class="filters">
+    <select id="fArea"><option value="">Any area</option><option>Kloof</option><option>Hillcrest</option><option>Gillitts</option><option>Forest Hills</option></select>
+    <select id="fBeds"><option value="0">Any bedrooms</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option></select>
+    <select id="fMax"><option value="0">No max price</option><option value="2500000">Up to R2.5m</option><option value="4000000">Up to R4m</option><option value="6000000">Up to R6m</option></select>
+    <label><input type="checkbox" id="fPool"> Pool</label><label><input type="checkbox" id="fPets"> Pet friendly</label>
+    <select id="fSort"><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="m2">Price per m²</option></select>
+  </div>
+  <div class="split">
+    <div class="map"><svg id="map" viewBox="0 0 400 500" aria-label="Map of the Upper Highway"></svg><span class="map-note">Tap an area to filter · illustrative map</span></div>
+    <div><div class="count"><span id="countTxt" class="serif" style="font-size:1.4rem"></span><span class="lbl" id="countSub"></span></div><div class="grid" id="grid"></div></div>
+  </div>
+</section>
+
+<section id="areas">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap"><h2>Four villages,<br>one <em>valley.</em></h2><p class="mini" style="max-width:22rem">Hover or tap an area to see what it costs to live there and how long the drive to town takes.</p></div>
+  <div class="areas" id="areaAcc"></div>
+</section>
+
+<section id="afford" class="afford">
+  <div>
+    <span class="lbl b" style="color:#cfd8c6">Affordability</span>
+    <h2 style="margin:1rem 0 1.4rem">What can you <em>borrow?</em></h2>
+    <p style="opacity:.8;max-width:28rem">South African banks usually cap the bond repayment at about 30% of gross monthly income. Move the sliders to see a rough figure.</p>
+    <div style="margin-top:2rem">
+      <label>Gross household income <span id="vInc"></span><input type="range" id="aInc" min="15000" max="200000" step="1000" value="65000"></label>
+      <label>Deposit <span id="vDep"></span><input type="range" id="aDep" min="0" max="1500000" step="25000" value="300000"></label>
+      <label>Prime-linked rate <span id="vRate"></span><input type="range" id="aRate" min="9" max="14" step=".25" value="10.75"></label>
+      <label>Term <span id="vTerm"></span><input type="range" id="aTerm" min="10" max="30" step="5" value="20"></label>
+    </div>
+  </div>
+  <div>
+    <span class="lbl" style="color:#cfd8c6">You could look at homes up to</span>
+    <div class="big" id="maxPrice"></div>
+    <div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle id="dCap" cx="21" cy="21" r="15.9" fill="none" stroke="#f2c39f" stroke-width="6" stroke-dasharray="50 50"/></svg>
+      <div><p style="font-size:.85rem;opacity:.8">Over the life of the bond</p><p><span style="color:#f2c39f">●</span> Capital <b id="capPct"></b></p><p><span style="opacity:.4">●</span> Interest <b id="intPct"></b></p></div></div>
+    <div class="kv"><span>Monthly repayment</span><span id="kPm"></span><span>Bond amount</span><span id="kBond"></span><span>Transfer duty (est.)</span><span id="kDuty"></span><span>Homes in your range</span><span id="kHomes"></span></div>
+    <button class="pill" id="showRange" style="margin-top:1.4rem;background:#f2c39f;color:#1c211b;border:0">Show homes in my range →</button>
+    <p class="fine">Estimate only, not financial advice. Transfer duty uses SARS rates from 1 April 2025. Ask a bond originator for a real pre-approval.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fbig">Kloof <em>Living</em></div>
+  <div class="frow"><span>Kloof Living · Old Main Road, Kloof, KwaZulu-Natal</span><span>Sample project: a fictional agency and listings, designed as a portfolio sample. <a href="../index.html#work" style="text-decoration:underline;text-underline-offset:.2em">Back to Stackcraft Development</a></span></div>
+</footer>
+
+<div class="cbar" id="cbar"><span id="cbarTxt"></span><button id="cbarGo">Compare</button><button id="cbarClr" style="background:none;border:1px solid rgba(255,255,255,.3)">Clear</button></div>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="scrim" data-close></div><div class="sheet" id="sheet" data-lenis-prevent></div></div>
+
+<div class="aw">
+  <section class="apanel" id="apanel" role="dialog" aria-label="Kloof home finder" aria-hidden="true">
+    <div class="ahead"><span style="font-size:1.4rem;color:var(--clay)">✦</span><div><b>Home finder</b><small>Ask about homes, areas and costs</small></div><button class="x" id="ax" aria-label="Close">×</button></div>
+    <div class="amsgs" id="amsgs" data-lenis-prevent aria-live="polite"></div>
+    <p class="afine">Scripted assistant working only from the listings on this page. Not financial or legal advice.</p>
+    <form class="acomp" id="acomp"><input id="ain" placeholder="Try: cheapest home with a pool" autocomplete="off" aria-label="Message"><button aria-label="Send">↑</button></form>
+  </section>
+  <button class="abtn" id="abtn" aria-expanded="false"><span>✦</span><span class="t">Ask the home finder</span></button>
+</div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/SplitText.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R = n => 'R' + Math.round(n).toLocaleString('en-ZA');
+const Rm = n => n >= 1e6 ? 'R' + (n / 1e6).toFixed(n % 1e6 ? 2 : 0).replace(/\.?0+$/, '') + 'm' : R(n);
+const IMG = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+let lenis = null;
+if (!reduce) { lenis = new Lenis({ lerp: .085 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+const goTo = sel => { const t = typeof sel === 'string' ? $(sel) : sel; if (!t) return; lenis ? lenis.scrollTo(t, { offset: -70, duration: 1.4 }) : t.scrollIntoView({ behavior: 'smooth' }); };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) { e.preventDefault(); goTo(a.getAttribute('href')); } });
+
+/* theme */
+function paintTheme() { const d = document.documentElement.dataset.theme === 'dark'; $('#themeIco').textContent = d ? '☀' : '☾'; $('#themeTxt').textContent = d ? 'Daylight' : 'Evening'; }
+$('#themeBtn').onclick = () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('kloof-theme', n) } catch (e) {} paintTheme(); };
+paintTheme();
+
+/* data */
+const homes = [
+  { id: 1, t: 'Garden cottage near the gorge', a: 'Kloof', p: 2350000, b: 2, ba: 1, m: 140, tag: 'New', pool: false, pets: true, img: ['1703782997454-8eb0d4d94e9c', '1564078516393-cf04bd966897'], f: ['Fibre', 'Borehole', 'Walk to Krantzkloof'], x: 150, y: 150 },
+  { id: 2, t: 'Family home with pool and borehole', a: 'Hillcrest', p: 3950000, b: 4, ba: 3, m: 320, tag: 'Reduced', pool: true, pets: true, img: ['1564013799919-ab600027ffc6', '1583847268964-b28dc8f51f92'], f: ['Pool', 'Borehole', 'Solar', 'Double garage'], x: 270, y: 300 },
+  { id: 3, t: 'Thatched house on two acres', a: 'Gillitts', p: 5800000, b: 5, ba: 4, m: 460, tag: 'Acreage', pool: true, pets: true, img: ['1698994705178-d244d73ea573', '1757524503555-b62633f47670'], f: ['2 acres', 'Pool', 'Staff quarters', 'Fireplace'], x: 110, y: 330 },
+  { id: 4, t: 'Lock-up-and-go townhouse', a: 'Forest Hills', p: 1890000, b: 2, ba: 2, m: 115, tag: 'Estate', pool: false, pets: false, img: ['1600596542815-ffad4c1539a9', '1618221195710-dd6b41faaea6'], f: ['24h security', 'Communal pool', 'Low levies'], x: 300, y: 120 },
+  { id: 5, t: 'Modern build with valley views', a: 'Kloof', p: 7200000, b: 4, ba: 4, m: 410, tag: 'New', pool: true, pets: true, img: ['1761158494764-bbf2a2e2a70d', '1758565811176-ccd94357a844'], f: ['Valley views', 'Pool', 'Solar and battery', 'Home office'], x: 185, y: 210 },
+  { id: 6, t: 'Renovated face-brick on a quiet road', a: 'Hillcrest', p: 3200000, b: 3, ba: 2, m: 240, tag: 'Pet friendly', pool: false, pets: true, img: ['1703783859764-e8ee2dd6fccb', '1704902949428-65e05241291a'], f: ['Large garden', 'Fibre', 'Flatlet'], x: 235, y: 360 },
+  { id: 7, t: 'White villa with a sundeck pool', a: 'Kloof', p: 6250000, b: 4, ba: 3, m: 380, tag: 'Pool', pool: true, pets: false, img: ['1613977257365-aaae5a9817ff', '1598928506311-c55ded91a20c'], f: ['Pool', 'Wine cellar', 'Generator'], x: 120, y: 230 },
+  { id: 8, t: 'Forest Hills family home', a: 'Forest Hills', p: 2790000, b: 3, ba: 2, m: 210, tag: 'Near schools', pool: true, pets: true, img: ['1762811054950-b74e0a055c80', '1758448511322-8bfc73daf606'], f: ['Pool', 'Near schools', 'Braai area'], x: 330, y: 190 },
+  { id: 9, t: 'Contemporary home with a lap pool', a: 'Gillitts', p: 4450000, b: 3, ba: 3, m: 290, tag: 'Solar', pool: true, pets: true, img: ['1781795414968-8ece31826420', '1583847268964-b28dc8f51f92'], f: ['Lap pool', 'Solar', 'Rainwater tanks'], x: 70, y: 410 }
+];
+$('#nListings').textContent = homes.length;
+const AREAS = {
+  Kloof: { d: 'M120 110 L240 90 L250 260 L95 280 Z', lx: 170, ly: 180, img: '1703782997446-fba282cbfce6', avg: 'R4.6m', drive: '25 min', vibe: 'Gorges, forest and big gardens' },
+  'Forest Hills': { d: 'M240 90 L370 80 L380 240 L250 260 Z', lx: 312, ly: 170, img: '1762811054950-b74e0a055c80', avg: 'R2.4m', drive: '22 min', vibe: 'Leafy, practical, close to schools' },
+  Gillitts: { d: 'M40 290 L95 280 L180 285 L170 470 L30 460 Z', lx: 100, ly: 380, img: '1698994705178-d244d73ea573', avg: 'R4.9m', drive: '30 min', vibe: 'Smallholdings and horses' },
+  Hillcrest: { d: 'M180 285 L250 260 L380 240 L370 460 L170 470 Z', lx: 280, ly: 380, img: '1786051385612-5fac26efaf88', avg: 'R3.3m', drive: '28 min', vibe: 'Village centre, cafés, markets' }
+};
+
+/* state */
+const F = { area: '', beds: 0, max: 0, pool: false, pets: false, sort: 'new' };
+const saved = new Set(), cmp = new Set();
+let hot = null;
+const match = h => (!F.area || h.a === F.area) && h.b >= F.beds && (!F.max || h.p <= F.max) && (!F.pool || h.pool) && (!F.pets || h.pets);
+function results() { let l = homes.filter(match);
+  if (F.sort === 'lo') l.sort((a, b) => a.p - b.p); else if (F.sort === 'hi') l.sort((a, b) => b.p - a.p); else if (F.sort === 'm2') l.sort((a, b) => a.p / a.m - b.p / b.m); else l.sort((a, b) => b.id - a.id); return l; }
+function syncControls() { $('#fArea').value = F.area; $('#fBeds').value = String(F.beds); $('#fPool').checked = F.pool; $('#fPets').checked = F.pets; $('#fSort').value = F.sort;
+  const opt = [...$('#fMax').options].find(o => +o.value === F.max); if (!opt && F.max) { const o = new Option('Up to ' + Rm(F.max), F.max); $('#fMax').add(o); } $('#fMax').value = String(F.max); }
+function chipsUI() {
+  const c = []; if (F.area) c.push(['area', F.area]); if (F.beds) c.push(['beds', F.beds + '+ beds']); if (F.max) c.push(['max', 'Under ' + Rm(F.max)]); if (F.pool) c.push(['pool', 'Pool']); if (F.pets) c.push(['pets', 'Pet friendly']);
+  $('#understood').innerHTML = c.length ? '<span class="lbl">Filters</span>' + c.map(([k, v]) => `<span class="fchip">${v}<button data-k="${k}" aria-label="Remove ${v}">×</button></span>`).join('') : '';
+}
+$('#understood').onclick = e => { const k = e.target.dataset?.k; if (!k) return; F[k] = k === 'beds' || k === 'max' ? 0 : k === 'area' ? '' : false; render(true); };
+function render(anim) {
+  syncControls(); chipsUI(); const l = results();
+  $('#countTxt').textContent = `${l.length} home${l.length === 1 ? '' : 's'}`; $('#countSub').textContent = l.length ? `${Rm(Math.min(...l.map(h => h.p)))} – ${Rm(Math.max(...l.map(h => h.p)))}` : '';
+  $('#grid').innerHTML = l.length ? l.map(h => `<article class="card ${hot === h.id ? 'hot' : ''}" data-id="${h.id}">
+    <div class="pic"><span class="badge">${h.tag}</span><button class="heart ${saved.has(h.id) ? 'on' : ''}" data-heart="${h.id}" aria-label="Save">♥</button>
+      <img decoding="async" src="${IMG(h.img[0], 900)}" alt="${h.t}" loading="lazy"><img decoding="async" class="b" src="${IMG(h.img[1], 900)}" alt="" loading="lazy"></div>
+    <div class="body"><div class="price">${R(h.p)}</div><h3>${h.t}</h3><span class="mini">${h.a} · ${R(h.p / h.m)} per m²</span>
+      <div class="specs"><span>${h.b} bed</span><span>${h.ba} bath</span><span>${h.m} m²</span><label class="cmp" data-stop><input type="checkbox" data-cmp="${h.id}" ${cmp.has(h.id) ? 'checked' : ''}>Compare</label></div></div></article>`).join('')
+    : `<div class="none"><p class="serif" style="font-size:1.6rem;color:var(--fg)">Nothing matches yet.</p><p>Remove a filter above, or ask the home finder for something close.</p></div>`;
+  if (anim) gsap.from('#grid .card', { y: 40, opacity: 0, stagger: .06, duration: .7, ease: 'expo.out' });
+  drawMap(l); ScrollTrigger.refresh();
+}
+['fArea', 'fBeds', 'fMax', 'fPool', 'fPets', 'fSort'].forEach(id => $('#' + id).onchange = e => {
+  const k = { fArea: 'area', fBeds: 'beds', fMax: 'max', fPool: 'pool', fPets: 'pets', fSort: 'sort' }[id];
+  F[k] = e.target.type === 'checkbox' ? e.target.checked : (k === 'beds' || k === 'max') ? +e.target.value : e.target.value; render(true); });
+$('#grid').addEventListener('click', e => {
+  const h = e.target.closest('[data-heart]'); if (h) { e.stopPropagation(); const id = +h.dataset.heart; saved.has(id) ? saved.delete(id) : saved.add(id); h.classList.toggle('on'); $('#savedN').textContent = saved.size; gsap.fromTo(h, { scale: 1.4 }, { scale: 1, duration: .5, ease: 'back.out(3)' }); return; }
+  const c = e.target.closest('[data-cmp]'); if (c) { const id = +c.dataset.cmp; if (c.checked) { if (cmp.size >= 3) { c.checked = false; flash('You can compare up to three homes.'); return; } cmp.add(id); } else cmp.delete(id); cmpBar(); return; }
+  if (e.target.closest('[data-stop]')) return;
+  const card = e.target.closest('.card'); if (card) openHome(+card.dataset.id);
+});
+$('#grid').addEventListener('pointerover', e => { const c = e.target.closest('.card'); const id = c ? +c.dataset.id : null; if (id !== hot) { hot = id; $$('.pin').forEach(p => p.classList.toggle('hot', +p.dataset.id === hot)); } });
+
+/* map */
+function drawMap(list) {
+  const ids = new Set(list.map(h => h.id));
+  let s = `<rect width="400" height="500" fill="var(--map)"/><path d="M0 60 C 120 40, 200 70, 400 30" stroke="var(--map-2)" stroke-width="10" fill="none"/>
+    <path d="M10 480 C 120 420, 230 470, 390 410" stroke="var(--bg)" stroke-width="4" fill="none" stroke-dasharray="2 8"/>`;
+  Object.entries(AREAS).forEach(([n, a]) => { s += `<path class="area-shape ${F.area === n ? 'on' : ''}" data-area="${n}" d="${a.d}"/><text class="area-name" x="${a.lx}" y="${a.ly}" text-anchor="middle">${n}</text>`; });
+  s += `<text x="20" y="40" font-family="Outfit" font-size="11" fill="var(--muted)" letter-spacing="2">M13 → DURBAN</text>`;
+  homes.filter(h => ids.has(h.id)).forEach(h => { const label = Rm(h.p), w = label.length * 7.5 + 16;
+    s += `<g class="pin ${hot === h.id ? 'hot' : ''}" data-id="${h.id}" transform="translate(${h.x - w / 2},${h.y - 14})"><rect width="${w}" height="26" rx="13"/><text x="${w / 2}" y="17" text-anchor="middle">${label}</text></g>`; });
+  $('#map').innerHTML = s;
+}
+$('#map').addEventListener('click', e => { const p = e.target.closest('.pin'); if (p) { openHome(+p.dataset.id); return; } const a = e.target.closest('[data-area]'); if (a) { F.area = F.area === a.dataset.area ? '' : a.dataset.area; render(true); } });
+$('#map').addEventListener('pointerover', e => { const p = e.target.closest('.pin'); hot = p ? +p.dataset.id : null; $$('.card').forEach(c => c.classList.toggle('hot', +c.dataset.id === hot)); $$('.pin').forEach(x => x.classList.toggle('hot', x === p)); });
+
+/* natural-language parsing, shared by the search bar and the assistant */
+function parse(text) {
+  const q = text.toLowerCase().replace(/,/g, ''); const out = {};
+  Object.keys(AREAS).forEach(a => { if (q.includes(a.toLowerCase())) out.area = a; });
+  const beds = q.match(/(\d)\s*(?:\+|plus)?\s*(?:bed|br|bedroom)/) || q.match(/(two|three|four|five)\s*(?:bed|bedroom)/);
+  if (beds) out.beds = isNaN(beds[1]) ? { two: 2, three: 3, four: 4, five: 5 }[beds[1]] : +beds[1];
+  const money = q.match(/(?:under|below|less than|max|up to|budget(?: of)?|r)\s*r?\s*(\d+(?:\.\d+)?)\s*(m|mil|million|k)?/);
+  if (money && /under|below|less|max|up to|budget|million|\d\s*m\b|mil/.test(q)) { let v = parseFloat(money[1]); const u = money[2]; v = u && u.startsWith('m') ? v * 1e6 : u === 'k' ? v * 1e3 : v < 100 ? v * 1e6 : v; if (v > 500000) out.max = v; }
+  if (/pool|swim/.test(q)) out.pool = true;
+  if (/pet|dog|cat/.test(q)) out.pets = true;
+  if (/cheap|lowest|affordable/.test(q)) out.sort = 'lo';
+  if (/biggest|largest|most expensive|luxury/.test(q)) out.sort = 'hi';
+  if (/value|per m|square/.test(q)) out.sort = 'm2';
+  return out;
+}
+function applyParsed(p, reset) { if (reset) Object.assign(F, { area: '', beds: 0, max: 0, pool: false, pets: false, sort: 'new' }); Object.assign(F, p); render(true); }
+$('#askForm').onsubmit = e => { e.preventDefault(); const p = parse($('#askIn').value); applyParsed(p, true); if (!Object.keys(p).length) flash('I didn\'t catch any filters there. Try an area, bedrooms, a budget or "pool".'); };
+['3 bed with a pool under R4.5m', 'Something in Gillitts', 'Pet friendly, under R3 million', 'Best value per square metre'].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => { $('#askIn').value = t; $('#askForm').requestSubmit(); }; $('#examples').appendChild(b); });
+function flash(msg) { const d = document.createElement('div'); d.textContent = msg; Object.assign(d.style, { position: 'fixed', left: '50%', top: '5.5rem', transform: 'translateX(-50%)', background: 'var(--fg)', color: 'var(--bg)', padding: '.8rem 1.2rem', borderRadius: '14px', zIndex: 99, fontSize: '.9rem' }); document.body.appendChild(d); gsap.from(d, { y: -20, opacity: 0 }); setTimeout(() => gsap.to(d, { opacity: 0, onComplete: () => d.remove() }), 2600); }
+
+/* detail modal */
+const pm = (P, r = 10.75, n = 20) => { const i = r / 1200, k = n * 12; return P * i / (1 - Math.pow(1 + i, -k)); };
+function openHome(id) {
+  const h = homes.find(x => x.id === id), gal = [...h.img, '1618221195710-dd6b41faaea6'];
+  $('#sheet').innerHTML = `<div class="gal"><img decoding="async" class="main" id="gMain" src="${IMG(gal[0], 1400)}" alt="${h.t}"><button class="mx" data-close aria-label="Close">×</button>
+      <div class="thumbs">${gal.map((g, i) => `<button class="${i ? '' : 'on'}" data-g="${g}"><img decoding="async" src="${IMG(g, 200)}" alt=""></button>`).join('')}</div></div>
+    <div class="detail"><span class="lbl b">${h.a} · ${h.tag}</span><h2 style="font-size:2.3rem">${h.t}</h2><div class="price" style="font-size:2rem">${R(h.p)}</div>
+      <div class="specs" style="margin:0;border:0;padding:0"><span>${h.b} bed</span><span>${h.ba} bath</span><span>${h.m} m²</span><span>${R(h.p / h.m)}/m²</span></div>
+      <div class="feat">${h.f.map(x => `<span>${x}</span>`).join('')}</div>
+      <p class="mini">With a 10% deposit at 10.75% over 20 years, the bond would be roughly <b style="color:var(--fg)">${R(pm(h.p * .9))} a month</b>, plus about ${R(duty(h.p))} transfer duty.</p>
+      <span class="lbl">Book a viewing</span><div class="slots" id="slots">${['Sat 09:00', 'Sat 11:00', 'Sat 14:00', 'Sun 10:00', 'Sun 13:00', 'Tue 17:30'].map(s => `<button>${s}</button>`).join('')}</div>
+      <button class="cta" id="bookView">Request viewing</button><p class="mini" id="viewNote"></p>
+      <button class="pill" data-heart2="${h.id}">${saved.has(h.id) ? '♥ Saved' : '♡ Save this home'}</button></div>`;
+  $('#modal').classList.add('open'); $('#modal').setAttribute('aria-hidden', 'false'); lenis?.stop();
+  let slot = null;
+  $('#slots').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#slots button').forEach(x => x.classList.toggle('on', x === b)); slot = b.textContent; };
+  $('#bookView').onclick = () => { $('#viewNote').textContent = slot ? `Viewing requested for ${slot}. An agent would confirm by WhatsApp. (Demo: nothing was sent.)` : 'Pick a time slot first.'; };
+  $('.thumbs').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; $$('.thumbs button').forEach(x => x.classList.toggle('on', x === b)); const m = $('#gMain');
+    gsap.to(m, { opacity: 0, duration: .2, onComplete: () => { m.src = IMG(b.dataset.g, 1400); gsap.to(m, { opacity: 1, duration: .4 }); } }); };
+  $('[data-heart2]').onclick = e => { saved.has(id) ? saved.delete(id) : saved.add(id); e.target.textContent = saved.has(id) ? '♥ Saved' : '♡ Save this home'; $('#savedN').textContent = saved.size; render(); };
+}
+function openSheet(html) { $('#sheet').innerHTML = html; $('#modal').classList.add('open'); $('#modal').setAttribute('aria-hidden', 'false'); lenis?.stop(); }
+function closeModal() { $('#modal').classList.remove('open'); $('#modal').setAttribute('aria-hidden', 'true'); lenis?.start(); }
+$('#modal').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); openA(false); } });
+
+/* saved + compare */
+$('#savedBtn').onclick = () => { if (!saved.size) return flash('Tap ♥ on any home to save it here.');
+  const l = homes.filter(h => saved.has(h.id));
+  openSheet(`<div class="detail" style="grid-column:1/-1"><button class="mx" data-close style="position:static;align-self:flex-end">×</button><h2>Saved homes</h2><div class="grid">${l.map(h => `<article class="card" data-open="${h.id}"><div class="pic"><img decoding="async" src="${IMG(h.img[0], 700)}" alt=""></div><div class="body"><div class="price">${R(h.p)}</div><h3>${h.t}</h3><span class="mini">${h.a}</span></div></article>`).join('')}</div></div>`);
+  $$('[data-open]').forEach(c => c.onclick = () => openHome(+c.dataset.open)); };
+function cmpBar() { $('#cbar').classList.toggle('show', cmp.size > 0); $('#cbarTxt').textContent = `${cmp.size} of 3 homes selected`; $('#cbarGo').disabled = cmp.size < 2; $('#cbarGo').style.opacity = cmp.size < 2 ? .5 : 1; }
+$('#cbarClr').onclick = () => { cmp.clear(); cmpBar(); render(); };
+$('#cbarGo').onclick = () => {
+  const l = homes.filter(h => cmp.has(h.id)); const best = (fn, low) => { const v = l.map(fn); const b = low ? Math.min(...v) : Math.max(...v); return h => fn(h) === b ? 'best' : ''; };
+  const rows = [['Price', h => R(h.p), best(h => h.p, true)], ['Price per m²', h => R(h.p / h.m), best(h => h.p / h.m, true)], ['Size', h => h.m + ' m²', best(h => h.m)], ['Bedrooms', h => h.b, best(h => h.b)], ['Bathrooms', h => h.ba, best(h => h.ba)], ['Pool', h => h.pool ? 'Yes' : 'No', () => ''], ['Pets', h => h.pets ? 'Yes' : 'No', () => ''], ['Monthly bond*', h => R(pm(h.p * .9)), best(h => h.p, true)], ['Features', h => h.f.join(', '), () => '']];
+  openSheet(`<div class="detail" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Side by side</h2><button class="mx" data-close style="position:static">×</button></div>
+    <div style="overflow-x:auto"><table class="ctable"><tr><th></th>${l.map(h => `<td><img decoding="async" src="${IMG(h.img[0], 500)}" alt=""><b style="display:block;margin-top:.5rem">${h.t}</b><span class="mini">${h.a}</span></td>`).join('')}</tr>
+    ${rows.map(([k, f, cls]) => `<tr><th>${k}</th>${l.map(h => `<td class="${cls(h)}">${f(h)}</td>`).join('')}</tr>`).join('')}</table></div><p class="mini">★ marks the best value in each row. *10% deposit, 10.75%, 20 years.</p></div>`);
+};
+
+/* areas accordion */
+Object.entries(AREAS).forEach(([n, a], i) => { const homesIn = homes.filter(h => h.a === n).length; const d = document.createElement('div'); d.className = 'area' + (i === 0 ? ' on' : '');
+  d.innerHTML = `<img decoding="async" src="${IMG(a.img, 1400)}" alt="${n}" loading="lazy"><span class="vert">${n}</span><div class="in"><span class="lbl b" style="color:#fff">${a.vibe}</span><div class="nm">${n}</div>
+    <div class="more"><div><b>${a.avg}</b><small>average price</small></div><div><b>${a.drive}</b><small>to Durban CBD</small></div><div><b>${homesIn}</b><small>listed now</small></div></div>
+    <button class="pill" style="margin-top:1rem;background:#fff;color:#111;border:0" data-go="${n}">See homes in ${n} →</button></div>`;
+  d.addEventListener('mouseenter', () => act(d)); d.addEventListener('click', e => { if (e.target.dataset.go) { F.area = e.target.dataset.go; render(true); goTo('#finder'); } else act(d); }); $('#areaAcc').appendChild(d); });
+function act(d) { $$('.area').forEach(x => x.classList.toggle('on', x === d)); }
+
+/* affordability */
+function duty(p) { const b = [[1210000, 0, 0], [1663800, 0, .03], [2329300, 13614, .06], [2994800, 53544, .08], [13310000, 106784, .11], [Infinity, 1241456, .13]];
+  let lo = 0; for (const [hi, base, rate] of b) { if (p <= hi) return rate ? base + (p - lo) * rate : 0; lo = hi; } return 0; }
+let maxAfford = 0;
+function afford() {
+  const inc = +$('#aInc').value, dep = +$('#aDep').value, rate = +$('#aRate').value, term = +$('#aTerm').value, i = rate / 1200, n = term * 12;
+  const pay = inc * .3, bond = pay * (1 - Math.pow(1 + i, -n)) / i; maxAfford = bond + dep;
+  $('#vInc').textContent = R(inc) + ' pm'; $('#vDep').textContent = R(dep); $('#vRate').textContent = rate + '%'; $('#vTerm').textContent = term + ' years';
+  $('#maxPrice').textContent = R(Math.round(maxAfford / 10000) * 10000);
+  const total = pay * n, capPct = bond / total * 100; $('#dCap').setAttribute('stroke-dasharray', `${capPct.toFixed(1)} ${(100 - capPct).toFixed(1)}`);
+  $('#capPct').textContent = capPct.toFixed(0) + '%'; $('#intPct').textContent = (100 - capPct).toFixed(0) + '%';
+  $('#kPm').textContent = R(pay); $('#kBond').textContent = R(bond); $('#kDuty').textContent = R(duty(maxAfford)); $('#kHomes').textContent = homes.filter(h => h.p <= maxAfford).length + ' of ' + homes.length;
+}
+['aInc', 'aDep', 'aRate', 'aTerm'].forEach(id => $('#' + id).oninput = afford); afford();
+$('#showRange').onclick = () => { F.max = Math.round(maxAfford / 10000) * 10000; render(true); goTo('#finder'); };
+
+/* assistant */
+const ap = $('#apanel'), am = $('#amsgs');
+function openA(v) { ap.classList.toggle('open', v); ap.setAttribute('aria-hidden', !v); $('#abtn').setAttribute('aria-expanded', v); if (v) setTimeout(() => $('#ain').focus(), 200); }
+$('#abtn').onclick = () => openA(!ap.classList.contains('open')); $('#ax').onclick = () => openA(false);
+function abot(text, cards, action) { const d = document.createElement('div'); d.className = 'am b'; d.textContent = text;
+  if (cards?.length) { const w = document.createElement('div'); w.className = 'mini-cards'; cards.slice(0, 3).forEach(h => { const b = document.createElement('button'); b.className = 'mc'; b.innerHTML = `<img decoding="async" src="${IMG(h.img[0], 200)}" alt=""><span><b>${R(h.p)}</b><small>${h.t} · ${h.a}</small></span>`; b.onclick = () => openHome(h.id); w.appendChild(b); }); d.appendChild(w); }
+  if (action) { const b = document.createElement('button'); b.className = 'lk'; b.textContent = action.label + ' →'; b.onclick = () => { action.fn(); openA(false); }; d.append(document.createElement('br'), b); }
+  am.appendChild(d); am.scrollTop = am.scrollHeight; gsap.from(d, { y: 10, opacity: 0, duration: .3 }); }
+function auser(t) { const d = document.createElement('div'); d.className = 'am u'; d.textContent = t; am.appendChild(d); am.scrollTop = am.scrollHeight; }
+function aquick(list) { const r = document.createElement('div'); r.className = 'aq'; list.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => asend(t); r.appendChild(b); }); am.appendChild(r); am.scrollTop = am.scrollHeight; }
+function areply(raw) {
+  const q = raw.toLowerCase();
+  if (/transfer|duty|cost.*buy|buying cost/.test(q)) { const n = parseFloat((q.replace(/,/g, '').match(/(\d+(?:\.\d+)?)\s*(m|million)?/) || [])[1]); const p = n ? (n < 100 ? n * 1e6 : n) : 3500000;
+    return [`For a ${R(p)} home, transfer duty is about ${R(duty(p))} (SARS rates from April 2025). Budget roughly another 1.5–2% for conveyancing and bond registration fees. A conveyancer will give you the exact amount.`]; }
+  if (/afford|borrow|salary|income|earn/.test(q)) { const n = parseFloat((q.replace(/[, ]/g, '').match(/r?(\d{4,6})/) || [])[1]); if (n) { $('#aInc').value = n; afford(); }
+    return [`${n ? `On ${R(n)} a month, ` : ''}you could look at homes up to about ${$('#maxPrice').textContent}, with the deposit and rate set in the calculator.`, homes.filter(h => h.p <= maxAfford).sort((a, b) => b.p - a.p), { label: 'Open the calculator', fn: () => goTo('#afford') }]; }
+  if (/school/.test(q)) return ['Forest Hills is the closest to the main schools, and Hillcrest has the most choice nearby. This home is two minutes from three schools:', homes.filter(h => h.f.includes('Near schools'))];
+  if (/commute|drive|durban|far/.test(q)) return [`Driving times to the Durban CBD outside peak hour: ${Object.entries(AREAS).map(([n, a]) => `${n} ${a.drive}`).join(', ')}.`];
+  if (/area|suburb|where should|which area/.test(q)) return [Object.entries(AREAS).map(([n, a]) => `${n}: ${a.vibe.toLowerCase()}, average ${a.avg}`).join('\n'), null, { label: 'Explore the areas', fn: () => goTo('#areas') }];
+  if (/saved|favourite/.test(q)) { const l = homes.filter(h => saved.has(h.id)); return [l.length ? `You've saved ${l.length}:` : 'You haven\'t saved any homes yet. Tap ♥ on a listing.', l]; }
+  if (/compare/.test(q)) return ['Tick "Compare" on two or three listings and a compare bar will appear at the bottom of the screen.'];
+  if (/hi|hello|hey|howzit|sawubona/.test(q) && q.length < 20) return ['Hi! Describe the home you want, for example "4 bed in Kloof with a pool", and I\'ll filter the listings for you.'];
+  const p = parse(raw);
+  if (Object.keys(p).length) { applyParsed(p, true); const l = results(); const bits = [p.beds && `${p.beds}+ bedrooms`, p.area, p.max && `under ${Rm(p.max)}`, p.pool && 'a pool', p.pets && 'pet friendly'].filter(Boolean).join(', ');
+    if (!l.length) { const near = homes.filter(h => (!p.area || h.a === p.area)).sort((a, b) => Math.abs(a.p - (p.max || a.p)) - Math.abs(b.p - (p.max || b.p))); return [`Nothing fits all of that (${bits}) right now. These are the closest matches:`, near]; }
+    return [`I found ${l.length} home${l.length > 1 ? 's' : ''}${bits ? ` with ${bits}` : ''}. I've also filtered the page for you.`, l, { label: 'See them on the map', fn: () => goTo('#finder') }]; }
+  return ['I can search the listings ("3 bed under R4m with a pool"), estimate what you can afford, work out transfer duty, or compare areas.', null];
+}
+function asend(t) { t = t.trim(); if (!t) return; auser(t); $('#ain').value = ''; const ty = document.createElement('div'); ty.className = 'am b'; ty.textContent = 'Searching listings…'; am.appendChild(ty);
+  setTimeout(() => { ty.remove(); const [text, cards, act] = areply(t); abot(text, cards, act); }, 650); }
+$('#acomp').onsubmit = e => { e.preventDefault(); asend($('#ain').value); };
+abot('Hello! I\'m the Kloof home finder. Tell me what you\'re looking for and I\'ll search our listings.');
+aquick(['4 bed with a pool in Kloof', 'Cheapest home with a pool', 'Transfer duty on R3.5m', 'I earn R45 000 a month']);
+
+/* header + motion */
+ScrollTrigger.create({ start: 'top -60', end: 99999, onUpdate: s => $('#hdr').classList.toggle('solid', s.scroll() > 60) });
+render();
+if (reduce) { $('#curtain').remove(); $('#curtainTxt').remove(); gsap.set('#xover', { opacity: 1 }); }
+else {
+  const ct = new SplitText('#curtainTxt', { type: 'chars' });
+  gsap.timeline()
+    .from(ct.chars, { yPercent: 100, opacity: 0, stagger: .04, duration: .6, ease: 'power3.out' })
+    .to(ct.chars, { yPercent: -100, opacity: 0, stagger: .02, duration: .4, ease: 'power3.in' }, '+=.3')
+    .to('#curtain i', { scaleY: 0, transformOrigin: 'top', stagger: .08, duration: .9, ease: 'expo.inOut' }, '-=.1')
+    .from('#wL', { xPercent: -60, opacity: 0, duration: 1.4, ease: 'expo.out' }, '-=.7')
+    .from('#wR', { xPercent: 60, opacity: 0, duration: 1.4, ease: 'expo.out' }, '<')
+    .from('#xmedia', { scale: .6, opacity: 0, duration: 1.4, ease: 'expo.out' }, '<')
+    .from('.xcorner', { opacity: 0, y: 10, stagger: .08, duration: .6 }, '-=1')
+    .set('#curtain, #curtainTxt', { display: 'none' });
+
+  const mob = innerWidth < 960;
+  gsap.timeline({ scrollTrigger: { trigger: '#xhero', start: 'top top', end: 'bottom bottom', scrub: 1 } })
+    .to('#xmedia', { width: '100vw', height: '100vh', maxHeight: '100vh', borderRadius: 0, ease: 'none' }, 0)
+    .to('#xmedia img', { scale: 1, ease: 'none' }, 0)
+    .to('#wL', mob ? { yPercent: -250, opacity: 0 } : { xPercent: -120, opacity: 0, ease: 'none' }, 0)
+    .to('#wR', mob ? { yPercent: 250, opacity: 0 } : { xPercent: 120, opacity: 0, ease: 'none' }, 0)
+    .to('.xcorner', { opacity: 0, ease: 'none', duration: .3 }, 0)
+    .to('#xmedia', { '--o': 1 }, .5)
+    .to('#xover', { opacity: 1, duration: .3 }, .65)
+    .from('#xover h1', { y: 60, duration: .35 }, .65);
+
+  $$('h2').forEach(h => { const s = new SplitText(h, { type: 'lines', mask: 'lines' }); gsap.from(s.lines, { yPercent: 105, stagger: .1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }); });
+  gsap.from('.areas .area', { y: 80, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.areas', start: 'top 80%' } });
+  gsap.from('.fbig', { yPercent: 50, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+}
+</script>
+</body>
+</html>
