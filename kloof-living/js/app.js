@@ -3,7 +3,8 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R = n => 'R' + Math.round(n).toLocaleString('en-ZA');
 const Rm = n => n >= 1e6 ? 'R' + (n / 1e6).toFixed(n % 1e6 ? 2 : 0).replace(/\.?0+$/, '') + 'm' : R(n);
-const IMG = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const IMG_W = [200, 500, 700, 900, 1200, 1400];
+const IMG = (id, w = 1200) => `img/${id}-${IMG_W.find(x => x >= w) || IMG_W[IMG_W.length - 1]}.webp`;
 
 let lenis = null;
 if (!reduce) { lenis = new Lenis({ lerp: .085 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }

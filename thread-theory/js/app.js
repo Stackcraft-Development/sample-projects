@@ -3,7 +3,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText, Draggable, InertiaPlugin);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R = n => 'R' + n.toLocaleString('en-ZA');
-const IMG = (id, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const IMG_W = [200, 800, 900, 1100];
+const IMG = (id, w = 900) => `img/${id}-${IMG_W.find(x => x >= w) || IMG_W[IMG_W.length - 1]}.webp`;
 
 let lenis = null;
 if (!reduce) { lenis = new Lenis({ lerp: .09 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }

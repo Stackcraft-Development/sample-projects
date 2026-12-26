@@ -27,9 +27,10 @@ Then go to `http://localhost:8765/ember-and-salt/` (or any other folder).
 - Hand-written HTML, CSS and JavaScript
 - [GSAP](https://gsap.com) with ScrollTrigger, SplitText, Draggable and Inertia, under the [GSAP standard license](https://gsap.com/standard-license)
 - [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling (MIT)
-- Photos from [Unsplash](https://unsplash.com), loaded from their servers
+- Photos from [Unsplash](https://unsplash.com), under the [Unsplash License](https://unsplash.com/license), saved in each sample's `img/` folder
+- Fonts from [Google Fonts](https://fonts.google.com), under the [SIL Open Font License](https://openfontlicense.org), saved in `fonts/`
 
-The GSAP and Lenis files in `vendor/` belong to their authors and are included under their own licences.
+The GSAP and Lenis files in `vendor/`, the fonts in `fonts/` and the photos in each `img/` folder belong to their authors and are included under their own licences.
 
 ## Want one for your business?
 
